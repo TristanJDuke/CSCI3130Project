@@ -21,4 +21,8 @@ public class BoardController {
         String response = boardService.createBoard(boardModel);
         return response;
     }
+
+    //Delete
+    //Update
+    //GetName and discription
 }

@@ -9,12 +9,11 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/user")
-public class UserController
-{
+public class UserController {
     private final IUserService userServiceImpl;
 
     @Autowired
-    public UserController(IUserService userServiceImpl){
+    public UserController(IUserService userServiceImpl) {
         this.userServiceImpl = userServiceImpl;
     }
 
@@ -23,26 +22,6 @@ public class UserController
         return userServiceImpl.signUpUser(userModel);
     }
 
-    @PutMapping("/assignTask/{userId}")
-    public UserModel updateTask(@PathVariable Long userId, @RequestParam Long taskId) {
-        return userServiceImpl.updateTask(userId, taskId);
-    }
-
-    @PutMapping("/assignTransaction/{userId}")
-    public UserModel updateTransaction(@PathVariable Long userId, @RequestParam Long transactionId)
-    {
-        return userServiceImpl.updateTransaction(userId, transactionId);
-    }
-
-    @PutMapping("/assignBanking/{userId}")
-    public UserModel updateBanking(@PathVariable Long userId, @RequestParam Long bankingId)
-    {
-        return userServiceImpl.updateBanking(userId, bankingId);
-    }
-
-    @GetMapping("/getAll")
-    public List<UserModel> getAllUsers()
-    {
-        return userServiceImpl.getAllUsers();
-    }
+    // update
+    // GetPassword
 }

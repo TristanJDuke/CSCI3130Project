@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ChangeListManager">
+    <list default="true" id="069fc0cf-86e5-49b2-8c36-fbf8f04d4c72" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/trello-backend/src/main/java/com/csci3130/trellobackend/Board/controller/BoardController.java" beforeDir="false" afterPath="$PROJECT_DIR$/trello-backend/src/main/java/com/csci3130/trellobackend/Board/controller/BoardController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/trello-backend/src/main/java/com/csci3130/trellobackend/Board/entity/BoardModel.java" beforeDir="false" afterPath="$PROJECT_DIR$/trello-backend/src/main/java/com/csci3130/trellobackend/Board/entity/BoardModel.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/trello-backend/src/main/java/com/csci3130/trellobackend/List/controller/ListController.java" beforeDir="false" afterPath="$PROJECT_DIR$/trello-backend/src/main/java/com/csci3130/trellobackend/List/controller/ListController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/trello-backend/src/main/java/com/csci3130/trellobackend/Membership/controller/MembershipController.java" beforeDir="false" afterPath="$PROJECT_DIR$/trello-backend/src/main/java/com/csci3130/trellobackend/Membership/controller/MembershipController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/trello-backend/src/main/java/com/csci3130/trellobackend/Project/controller/ProjectController.java" beforeDir="false" afterPath="$PROJECT_DIR$/trello-backend/src/main/java/com/csci3130/trellobackend/Project/controller/ProjectController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/trello-backend/src/main/java/com/csci3130/trellobackend/user/controller/UserController.java" beforeDir="false" afterPath="$PROJECT_DIR$/trello-backend/src/main/java/com/csci3130/trellobackend/user/controller/UserController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/trello-backend/src/main/java/com/csci3130/trellobackend/user/entiry/UserModel.java" beforeDir="false" afterPath="$PROJECT_DIR$/trello-backend/src/main/java/com/csci3130/trellobackend/user/entiry/UserModel.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/trello-backend/src/main/java/com/csci3130/trellobackend/user/service/IUserService.java" beforeDir="false" afterPath="$PROJECT_DIR$/trello-backend/src/main/java/com/csci3130/trellobackend/user/service/IUserService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/trello-backend/src/main/java/com/csci3130/trellobackend/user/service/UserServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/trello-backend/src/main/java/com/csci3130/trellobackend/user/service/UserServiceImpl.java" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="MarkdownSettingsMigration">
+    <option name="stateVersion" value="1" />
+  </component>
+  <component name="ProjectId" id="2R4gGy8OjR5M7roCW6KZ5iq0IVO" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent">
+    <property name="RunOnceActivity.OpenProjectViewOnStart" value="true" />
+    <property name="RunOnceActivity.ShowReadmeOnStart" value="true" />
+    <property name="WebServerToolWindowFactoryState" value="false" />
+    <property name="last_opened_file_path" value="$PROJECT_DIR$/trello-backend" />
+    <property name="nodejs_package_manager_path" value="npm" />
+  </component>
+  <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="069fc0cf-86e5-49b2-8c36-fbf8f04d4c72" name="Changes" comment="" />
+      <created>1686514676384</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1686514676384</updated>
+      <workItem from="1686514677756" duration="18000" />
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+</project>

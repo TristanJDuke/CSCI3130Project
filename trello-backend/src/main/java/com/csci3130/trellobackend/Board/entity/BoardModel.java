@@ -12,6 +12,7 @@ public class BoardModel {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long Board_ID;
 
+    private String Board_Name;
     private String Board_Description;
 
 
@@ -22,15 +23,12 @@ public class BoardModel {
     List<ListModel> List;
 
 
-
-
-
-
-    public BoardModel(Long board_ID, String board_Description, Long list_ID) {
+    public BoardModel(Long board_ID, String board_Name, String board_Description, java.util.List<ListModel> list) {
         Board_ID = board_ID;
+        Board_Name = board_Name;
         Board_Description = board_Description;
+        List = list;
     }
-
 
     public BoardModel() {
     }
@@ -44,11 +42,27 @@ public class BoardModel {
         Board_ID = board_ID;
     }
 
+    public String getBoard_Name() {
+        return Board_Name;
+    }
+
+    public void setBoard_Name(String board_Name) {
+        Board_Name = board_Name;
+    }
+
     public String getBoard_Description() {
         return Board_Description;
     }
 
     public void setBoard_Description(String board_Description) {
         Board_Description = board_Description;
+    }
+
+    public java.util.List<ListModel> getList() {
+        return List;
+    }
+
+    public void setList(java.util.List<ListModel> list) {
+        List = list;
     }
 }

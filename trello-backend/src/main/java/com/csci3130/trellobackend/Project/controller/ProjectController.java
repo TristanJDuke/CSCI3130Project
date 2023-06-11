@@ -24,4 +24,8 @@ public class ProjectController {
         String response = projectService.createProject(projectModel);
         return response;
     }
+
+    //Remove
+    //Update
+    //Getall
 }

@@ -1,8 +1,6 @@
 package com.csci3130.trellobackend.user.entiry;
 
-import com.csci3130.trellobackend.banking.entity.BankingModel;
 import com.csci3130.trellobackend.task.model.TaskModel;
-import com.csci3130.trellobackend.transactions.entiry.TransactionModel;
 
 import javax.persistence.*;
 import java.util.ArrayList;
@@ -28,14 +26,6 @@ public class UserModel
     @JoinColumn(name = "Task_ID", referencedColumnName = "id")
     List<TaskModel> Task;
 
-    @OneToOne(targetEntity = BankingModel.class, cascade = CascadeType.ALL)
-    @JoinColumn(name = "bankingmodel_id", referencedColumnName = "id")
-    private BankingModel bankingModel;
-
-    @OneToMany(cascade = CascadeType.ALL)
-    @JoinColumn(name = "transaction_id", referencedColumnName = "id")
-    List <TransactionModel> transactions;
-
 
 
 
@@ -43,14 +33,12 @@ public class UserModel
 
 
     //All args constructor
-    public UserModel(Long user_ID, String first_name, String last_name, String email, Long membership_ID, String password, List<TaskModel> tasks, BankingModel bankingModel, List<TransactionModel> transactions) {
+    public UserModel(Long user_ID, String first_name, String last_name, String email, Long membership_ID, String password, List<TaskModel> tasks) {
         User_ID = user_ID;
         First_name = first_name;
         Last_name = last_name;
         this.email = email;
         this.password = password;
-        this.bankingModel = bankingModel;
-        this.transactions = transactions;
     }
 
 
@@ -104,21 +92,5 @@ public class UserModel
 
     public void setPassword(String password) {
         this.password = password;
-    }
-
-    public BankingModel getBankingModel() {
-        return bankingModel;
-    }
-
-    public void setBankingModel(BankingModel bankingModel) {
-        this.bankingModel = bankingModel;
-    }
-
-    public List<TransactionModel> getTransactions() {
-        return transactions;
-    }
-
-    public void setTransactions(List<TransactionModel> transactions) {
-        this.transactions = transactions;
     }
 }

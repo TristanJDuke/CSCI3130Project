@@ -22,4 +22,7 @@ public class ListController {
         String response = listService.createList(listModel);
         return response;
     }
+
+    //Delete
+    //Update
 }
