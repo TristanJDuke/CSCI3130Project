@@ -12,7 +12,7 @@ public class MembershipModel {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "Membership_ID")
-    private Long Membership_ID;
+    private Long membershipID;
 
     @Column(name = "Membership_Role")
     private String Membership_Role;
@@ -26,7 +26,7 @@ public class MembershipModel {
 
     //all args constructor
     public MembershipModel(Long membership_ID, String membership_Role, Long user_ID) {
-        Membership_ID = membership_ID;
+        membershipID = membership_ID;
         Membership_Role = membership_Role;
     }
 
@@ -50,11 +50,11 @@ public class MembershipModel {
     }
 
     public Long getMembership_ID() {
-        return Membership_ID;
+        return membershipID;
     }
 
     public void setMembership_ID(Long membership_ID) {
-        Membership_ID = membership_ID;
+        membershipID = membership_ID;
     }
 
     public String getMembership_Role() {

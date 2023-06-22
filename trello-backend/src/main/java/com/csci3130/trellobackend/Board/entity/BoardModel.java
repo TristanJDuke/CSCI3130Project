@@ -11,13 +11,13 @@ public class BoardModel {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "Board_ID")
-    private Long Board_ID;
+    private Long boardID;
 
     @Column(name = "Board_Name")
-    private String Board_Name;
+    private String boardName;
 
     @Column(name = "Board_Description")
-    private String Board_Description;
+    private String boardDescription;
 
 
 
@@ -28,9 +28,9 @@ public class BoardModel {
 
 
     public BoardModel(Long board_ID, String board_Name, String board_Description) {
-        Board_ID = board_ID;
-        Board_Name = board_Name;
-        Board_Description = board_Description;
+        boardID = board_ID;
+        boardName = board_Name;
+        boardDescription = board_Description;
     }
 
     public BoardModel() {
@@ -38,27 +38,27 @@ public class BoardModel {
 
 
     public Long getBoard_ID() {
-        return Board_ID;
+        return boardID;
     }
 
     public void setBoard_ID(Long board_ID) {
-        Board_ID = board_ID;
+        boardID = board_ID;
     }
 
     public String getBoard_Name() {
-        return Board_Name;
+        return boardName;
     }
 
     public void setBoard_Name(String board_Name) {
-        Board_Name = board_Name;
+        boardName = board_Name;
     }
 
     public String getBoard_Description() {
-        return Board_Description;
+        return boardDescription;
     }
 
     public void setBoard_Description(String board_Description) {
-        Board_Description = board_Description;
+        boardDescription = board_Description;
     }
 
     public java.util.List<ListModel> getList() {

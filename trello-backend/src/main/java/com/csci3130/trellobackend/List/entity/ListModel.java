@@ -12,7 +12,7 @@ public class ListModel {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "List_ID")
-    private Long List_ID;
+    private Long listID;
 
     @Column(name = "Title")
     private String Title;
@@ -28,7 +28,7 @@ public class ListModel {
 
 
     public ListModel(Long list_ID, String title, String position, Long task_ID) {
-        List_ID = list_ID;
+        listID = list_ID;
         Title = title;
         this.position = position;
     }
@@ -48,11 +48,11 @@ public class ListModel {
     }
 
     public Long getList_ID() {
-        return List_ID;
+        return listID;
     }
 
     public void setList_ID(Long list_ID) {
-        List_ID = list_ID;
+        listID = list_ID;
     }
 
     public String getTitle() {

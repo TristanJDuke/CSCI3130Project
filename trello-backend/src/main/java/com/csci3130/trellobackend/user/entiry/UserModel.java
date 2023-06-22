@@ -10,19 +10,19 @@ public class UserModel {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "User_ID")
-    private Long User_ID;
+    private Long userID;
 
     @Column(name = "First_name")
-    private String First_name;
+    private String firstName;
 
     @Column(name = "Lirst_name")
-    private String Last_name;
+    private String lastName;
 
     @Column(name = "email")
     private String email;
 
     @Column(name = "password")
-    private String password;
+    private String passWord;
 
     @OneToMany(targetEntity = TaskModel.class, cascade = CascadeType.ALL)
     @JoinColumn(name = "assigned_user_id", referencedColumnName = "user_id")
@@ -31,11 +31,11 @@ public class UserModel {
     // All args constructor
 
     public UserModel(Long user_ID, String first_name, String last_name, String email, String password) {
-        this.User_ID = user_ID;
-        this.First_name = first_name;
-        this.Last_name = last_name;
+        this.userID = user_ID;
+        this.firstName = first_name;
+        this.lastName = last_name;
         this.email = email;
-        this.password = password;
+        this.passWord = password;
     }
 
     // No args constructor
@@ -55,27 +55,27 @@ public class UserModel {
     }
 
     public Long getUser_ID() {
-        return User_ID;
+        return userID;
     }
 
     public void setUser_ID(Long user_ID) {
-        User_ID = user_ID;
+        userID = user_ID;
     }
 
     public String getFirst_name() {
-        return First_name;
+        return firstName;
     }
 
     public void setFirst_name(String first_name) {
-        First_name = first_name;
+        firstName = first_name;
     }
 
     public String getLast_name() {
-        return Last_name;
+        return lastName;
     }
 
     public void setLast_name(String last_name) {
-        Last_name = last_name;
+        lastName = last_name;
     }
 
     public String getEmail() {
@@ -87,10 +87,10 @@ public class UserModel {
     }
 
     public String getPassword() {
-        return password;
+        return passWord;
     }
 
     public void setPassword(String password) {
-        this.password = password;
+        this.passWord = password;
     }
 }

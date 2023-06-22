@@ -14,16 +14,16 @@ import java.util.List;
         @Id
         @GeneratedValue(strategy = GenerationType.IDENTITY)
         @Column(name = "Project_ID")
-        private Long Project_ID;
+        private Long projectID;
 
         @Column(name = "Project_Name")
-        private String Project_Name;
+        private String projectName;
 
         @Column(name = "Project_Description")
-        private String Project_Description;
+        private String projectDescription;
 
         @Column(name = "Create_Date")
-        private Date Create_Date;
+        private Date createDate;
 
 
     @OneToMany(targetEntity = MembershipModel.class, cascade = CascadeType.ALL)
@@ -38,10 +38,10 @@ import java.util.List;
 
     //all args constructor
     public ProjectModel(Long project_ID, String project_Name, String project_Description, Date create_Date) {
-        Project_ID = project_ID;
-        Project_Name = project_Name;
-        Project_Description = project_Description;
-        Create_Date = create_Date;
+        projectID = project_ID;
+        projectName = project_Name;
+        projectDescription = project_Description;
+        createDate = create_Date;
     }
 
     //no arg constructor
@@ -68,34 +68,33 @@ import java.util.List;
     }
 
     public Long getProject_ID() {
-        return Project_ID;
+        return projectID;
     }
 
-    public void setProject_ID(Long project_ID) {
-        Project_ID = project_ID;
+    public void setProject_ID(Long project_ID) {projectID = project_ID;
     }
 
     public String getProject_Name() {
-        return Project_Name;
+        return projectName;
     }
 
     public void setProject_Name(String project_Name) {
-        Project_Name = project_Name;
+        projectName = project_Name;
     }
 
     public String getProject_Description() {
-        return Project_Description;
+        return projectDescription;
     }
 
     public void setProject_Description(String project_Description) {
-        Project_Description = project_Description;
+        projectDescription = project_Description;
     }
 
     public Date getCreate_Date() {
-        return Create_Date;
+        return createDate;
     }
 
     public void setCreate_Date(Date create_Date) {
-        Create_Date = create_Date;
+        createDate = create_Date;
     }
 }

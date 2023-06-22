@@ -13,7 +13,7 @@ public class TaskModel {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "Task_ID")
-    private Long Task_ID;
+    private Long taskID;
 
     @Column(name = "Name")
     private String Name;
@@ -34,7 +34,7 @@ public class TaskModel {
     private String reporter;
 
     @Column(name = "Label")
-    private String Label;
+    private String label;
 
 
 
@@ -50,14 +50,14 @@ public class TaskModel {
     //Construction
 
     public TaskModel(Long task_ID, String name, String description, Date create_Date, Date due_Date, String status, String reporter, String label, List<UserModel> users) {
-        this.Task_ID = task_ID;
+        this.taskID = task_ID;
         this.Name = name;
         this.description = description;
         this.Create_Date = create_Date;
         this.Due_Date = due_Date;
         this.status = status;
         this.reporter = reporter;
-        this.Label = label;
+        this.label = label;
     }
 
     public TaskModel() {
@@ -72,11 +72,11 @@ public class TaskModel {
     }
 
     public Long getTask_ID() {
-        return Task_ID;
+        return taskID;
     }
 
     public void setTask_ID(Long task_ID) {
-        Task_ID = task_ID;
+        taskID = task_ID;
     }
 
     public String getName() {
@@ -128,10 +128,10 @@ public class TaskModel {
     }
 
     public String getLabel() {
-        return Label;
+        return label;
     }
 
     public void setLabel(String label) {
-        Label = label;
+        label = label;
     }
 }
