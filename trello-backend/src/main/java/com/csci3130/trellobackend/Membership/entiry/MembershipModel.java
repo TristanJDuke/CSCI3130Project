@@ -9,20 +9,22 @@ import java.util.List;
 public class MembershipModel {
 
 
-        @Id
-        @GeneratedValue(strategy = GenerationType.IDENTITY)
-        private Long Membership_ID;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "Membership_ID")
+    private Long Membership_ID;
 
-        private String Membership_Role;
+    @Column(name = "Membership_Role")
+    private String Membership_Role;
 
 
 
-    @OneToMany(cascade = CascadeType.ALL)
-    @JoinColumn(name = "User_ID", referencedColumnName = "id")
+    @OneToMany(targetEntity = UserModel.class,cascade = CascadeType.ALL)
+    @JoinColumn(name = "assign_membership_id", referencedColumnName = "membership_id")
     List<UserModel> Users;
 
 
-        //all args constructor
+    //all args constructor
     public MembershipModel(Long membership_ID, String membership_Role, Long user_ID) {
         Membership_ID = membership_ID;
         Membership_Role = membership_Role;
@@ -38,6 +40,14 @@ public class MembershipModel {
 
 
     //Getter and Setter
+
+    public List<UserModel> getUsers() {
+        return Users;
+    }
+
+    public void setUsers(List<UserModel> users) {
+        Users = users;
+    }
 
     public Long getMembership_ID() {
         return Membership_ID;

@@ -13,28 +13,31 @@ import java.util.List;
 
         @Id
         @GeneratedValue(strategy = GenerationType.IDENTITY)
+        @Column(name = "Project_ID")
         private Long Project_ID;
 
+        @Column(name = "Project_Name")
         private String Project_Name;
 
+        @Column(name = "Project_Description")
         private String Project_Description;
 
+        @Column(name = "Create_Date")
         private Date Create_Date;
 
 
-
-    @OneToMany(cascade = CascadeType.ALL)
-    @JoinColumn(name = "Membership_ID", referencedColumnName = "id")
+    @OneToMany(targetEntity = MembershipModel.class, cascade = CascadeType.ALL)
+    @JoinColumn(name = "assign_project_id", referencedColumnName = "project_id")
     List<MembershipModel> Membership;
 
-    @OneToMany(cascade = CascadeType.ALL)
-    @JoinColumn(name = "Board_ID", referencedColumnName = "id")
+    @OneToMany(targetEntity = BoardModel.class, cascade = CascadeType.ALL)
+    @JoinColumn(name = "assign_project_id", referencedColumnName = "project_id")
     List<BoardModel> Boards;
 
 
 
     //all args constructor
-    public ProjectModel(Long project_ID, String project_Name, String project_Description, Date create_Date, Long membership_ID, Long board_ID) {
+    public ProjectModel(Long project_ID, String project_Name, String project_Description, Date create_Date) {
         Project_ID = project_ID;
         Project_Name = project_Name;
         Project_Description = project_Description;
@@ -47,6 +50,22 @@ import java.util.List;
 
 
     //Getter and Setter
+
+    public List<MembershipModel> getMembership() {
+        return Membership;
+    }
+
+    public void setMembership(List<MembershipModel> membership) {
+        Membership = membership;
+    }
+
+    public List<BoardModel> getBoards() {
+        return Boards;
+    }
+
+    public void setBoards(List<BoardModel> boards) {
+        Boards = boards;
+    }
 
     public Long getProject_ID() {
         return Project_ID;

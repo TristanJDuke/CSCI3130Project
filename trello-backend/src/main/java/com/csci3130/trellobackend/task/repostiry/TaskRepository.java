@@ -10,8 +10,4 @@ import java.util.Date;
 public interface TaskRepository extends JpaRepository<TaskModel, Long> {
 
     TaskModel findByTask_ID(String Task_ID);
-
-    TaskModel findByName(String Name);
-
-    TaskModel findByDue_Date(Date Due_Date);
 }

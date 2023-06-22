@@ -9,6 +9,4 @@ import java.util.Date;
 public interface ProjectRepository extends JpaRepository<ProjectModel, Long> {
 
     MembershipModel findByProject_ID(Long Project_ID);
-
-    MembershipModel findByCreate_Date(Date Create_Date);
 }

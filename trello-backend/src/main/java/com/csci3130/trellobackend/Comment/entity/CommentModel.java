@@ -1,17 +1,16 @@
 package com.csci3130.trellobackend.Comment.entity;
 
-import javax.persistence.Entity;
-import javax.persistence.GeneratedValue;
-import javax.persistence.GenerationType;
-import javax.persistence.Id;
+import javax.persistence.*;
 
 @Entity
 public class CommentModel {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "Comment_ID")
     private Long Comment_ID;
 
+    @Column(name = "Content")
     private String Content;
 
 

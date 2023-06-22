@@ -12,27 +12,35 @@ public class TaskModel {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "Task_ID")
     private Long Task_ID;
 
+    @Column(name = "Name")
     private String Name;
 
+    @Column(name = "description")
     private String description;
 
+    @Column(name = "Create_Date")
     private Date Create_Date;
 
+    @Column(name = "Due_Date")
     private Date Due_Date;
 
+    @Column(name = "status")
     private String status;
 
+    @Column(name = "reporter")
     private String reporter;
 
+    @Column(name = "Label")
     private String Label;
 
 
 
 
     @OneToMany(targetEntity = CommentModel.class, cascade = CascadeType.ALL)
-    @JoinColumn(name = "comment_iD", referencedColumnName = "Comment_ID")
+    @JoinColumn(name = "assigned_task_id", referencedColumnName = "task_id")
     List<CommentModel> Comment;
 
 
@@ -42,6 +50,7 @@ public class TaskModel {
     //Construction
 
     public TaskModel(Long task_ID, String name, String description, Date create_Date, Date due_Date, String status, String reporter, String label, List<UserModel> users) {
+        this.Task_ID = task_ID;
         this.Name = name;
         this.description = description;
         this.Create_Date = create_Date;

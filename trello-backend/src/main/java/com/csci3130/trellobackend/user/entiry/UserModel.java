@@ -9,23 +9,29 @@ import java.util.List;
 public class UserModel {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "User_ID")
     private Long User_ID;
 
+    @Column(name = "First_name")
     private String First_name;
 
+    @Column(name = "Lirst_name")
     private String Last_name;
 
+    @Column(name = "email")
     private String email;
 
+    @Column(name = "password")
     private String password;
 
     @OneToMany(targetEntity = TaskModel.class, cascade = CascadeType.ALL)
-    @JoinColumn(name = "task_id", referencedColumnName = "Task_ID")
+    @JoinColumn(name = "assigned_user_id", referencedColumnName = "user_id")
     List<TaskModel> Task;
 
     // All args constructor
 
     public UserModel(Long user_ID, String first_name, String last_name, String email, String password) {
+        this.User_ID = user_ID;
         this.First_name = first_name;
         this.Last_name = last_name;
         this.email = email;

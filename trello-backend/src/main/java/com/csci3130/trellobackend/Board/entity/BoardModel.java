@@ -10,24 +10,27 @@ public class BoardModel {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "Board_ID")
     private Long Board_ID;
 
+    @Column(name = "Board_Name")
     private String Board_Name;
+
+    @Column(name = "Board_Description")
     private String Board_Description;
 
 
 
 
-    @OneToMany(cascade = CascadeType.ALL)
-    @JoinColumn(name = "List_ID", referencedColumnName = "id")
+    @OneToMany(targetEntity = ListModel.class, cascade = CascadeType.ALL)
+    @JoinColumn(name = "assigned_board_id", referencedColumnName = "board_id")
     List<ListModel> List;
 
 
-    public BoardModel(Long board_ID, String board_Name, String board_Description, java.util.List<ListModel> list) {
+    public BoardModel(Long board_ID, String board_Name, String board_Description) {
         Board_ID = board_ID;
         Board_Name = board_Name;
         Board_Description = board_Description;
-        List = list;
     }
 
     public BoardModel() {

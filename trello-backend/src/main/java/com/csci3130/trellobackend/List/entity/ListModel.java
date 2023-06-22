@@ -11,16 +11,20 @@ public class ListModel {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "List_ID")
     private Long List_ID;
 
+    @Column(name = "Title")
     private String Title;
 
+    @Column(name = "position")
     private String position;
 
 
-    @OneToMany(cascade = CascadeType.ALL)
-    @JoinColumn(name = "Task_ID", referencedColumnName = "id")
+    @OneToMany(targetEntity = TaskModel.class, cascade = CascadeType.ALL)
+    @JoinColumn(name = "assigned_list_id", referencedColumnName = "list_id")
     List<TaskModel> Task;
+
 
 
     public ListModel(Long list_ID, String title, String position, Long task_ID) {
@@ -33,6 +37,15 @@ public class ListModel {
     public ListModel() {
     }
 
+
+    //Getter and Setter
+    public List<TaskModel> getTask() {
+        return Task;
+    }
+
+    public void setTask(List<TaskModel> task) {
+        Task = task;
+    }
 
     public Long getList_ID() {
         return List_ID;
