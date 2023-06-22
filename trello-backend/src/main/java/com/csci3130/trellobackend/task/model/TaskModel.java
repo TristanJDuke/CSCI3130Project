@@ -31,9 +31,8 @@ public class TaskModel {
 
 
 
-
-    @OneToMany(cascade = CascadeType.ALL)
-    @JoinColumn(name = "Comment_ID", referencedColumnName = "id")
+    @OneToMany(targetEntity = CommentModel.class, cascade = CascadeType.ALL)
+    @JoinColumn(name = "comment_iD", referencedColumnName = "Comment_ID")
     List<CommentModel> Comment;
 
 
@@ -43,19 +42,25 @@ public class TaskModel {
     //Construction
 
     public TaskModel(Long task_ID, String name, String description, Date create_Date, Date due_Date, String status, String reporter, String label, List<UserModel> users) {
-        Task_ID = task_ID;
-        Name = name;
+        this.Name = name;
         this.description = description;
-        Create_Date = create_Date;
-        Due_Date = due_Date;
+        this.Create_Date = create_Date;
+        this.Due_Date = due_Date;
         this.status = status;
         this.reporter = reporter;
-        Label = label;
+        this.Label = label;
     }
 
     public TaskModel() {
     }
 
+    public List<CommentModel> getComment() {
+        return Comment;
+    }
+
+    public void setComment(List<CommentModel> comment) {
+        Comment = comment;
+    }
 
     public Long getTask_ID() {
         return Task_ID;
