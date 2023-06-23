@@ -1,4 +1,4 @@
-package com.csci3130.trellobackend.list.model;
+package com.csci3130.trellobackend.list.controller.model;
 
 import com.csci3130.trellobackend.task.model.TaskModel;
 

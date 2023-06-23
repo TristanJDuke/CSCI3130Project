@@ -1,6 +1,6 @@
 package com.csci3130.trellobackend.board.model;
 
-import com.csci3130.trellobackend.list.model.ListModel;
+import com.csci3130.trellobackend.list.controller.model.ListModel;
 
 import javax.persistence.*;
 import java.util.List;
