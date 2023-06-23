@@ -1,7 +1,6 @@
 package com.csci3130.trellobackend.user.repository;
 
-import com.csci3130.trellobackend.Membership.entiry.MembershipModel;
-import com.csci3130.trellobackend.user.entiry.UserModel;
+import com.csci3130.trellobackend.user.model.UserModel;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
