@@ -1,6 +1,6 @@
 package com.csci3130.trellobackend.list.controller;
 
-import com.csci3130.trellobackend.list.model.ListModel;
+import com.csci3130.trellobackend.list.controller.model.ListModel;
 import com.csci3130.trellobackend.list.service.Implementation.ListServiceImplementation;
 
 import org.springframework.beans.factory.annotation.Autowired;
