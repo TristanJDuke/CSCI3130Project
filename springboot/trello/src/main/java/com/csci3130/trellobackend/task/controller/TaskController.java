@@ -1,8 +1,8 @@
 package com.csci3130.trellobackend.task.controller;
 
 import com.csci3130.trellobackend.task.model.TaskModel;
-import com.csci3130.trellobackend.task.service.ITaskService;
-import com.csci3130.trellobackend.user.entiry.UserModel;
+import com.csci3130.trellobackend.task.service.TaskService;
+import com.csci3130.trellobackend.user.model.UserModel;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -12,10 +12,10 @@ import java.util.List;
 @RequestMapping("/task")
 public class    TaskController
 {
-    private final ITaskService taskServiceImpl;
+    private final TaskService taskServiceImpl;
 
     @Autowired
-    public TaskController(ITaskService taskServiceImpl){
+    public TaskController(TaskService taskServiceImpl){
         this.taskServiceImpl = taskServiceImpl;
     }
 

@@ -1,19 +1,17 @@
 package com.csci3130.trellobackend.user.controller;
 
-import com.csci3130.trellobackend.user.entiry.UserModel;
-import com.csci3130.trellobackend.user.service.IUserService;
+import com.csci3130.trellobackend.user.model.UserModel;
+import com.csci3130.trellobackend.user.service.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
-
 @RestController
-@RequestMapping("/user")
+@RequestMapping("/users")
 public class UserController {
-    private final IUserService userServiceImpl;
+    private final UserService userServiceImpl;
 
     @Autowired
-    public UserController(IUserService userServiceImpl) {
+    public UserController(UserService userServiceImpl) {
         this.userServiceImpl = userServiceImpl;
     }
 

@@ -1,7 +1,7 @@
 package com.csci3130.trellobackend.task.model;
 
-import com.csci3130.trellobackend.Comment.entity.CommentModel;
-import com.csci3130.trellobackend.user.entiry.UserModel;
+import com.csci3130.trellobackend.comment.model.CommentModel;
+import com.csci3130.trellobackend.user.model.UserModel;
 
 import javax.persistence.*;
 import java.util.Date;
