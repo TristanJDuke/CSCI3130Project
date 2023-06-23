@@ -8,18 +8,23 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 @RequestMapping("/users")
 public class UserController {
-    private final UserService userServiceImpl;
+    private final UserService userServiceImplementation;
 
     @Autowired
-    public UserController(UserService userServiceImpl) {
-        this.userServiceImpl = userServiceImpl;
+    public UserController(UserService userServiceImplementation) {
+        this.userServiceImplementation = userServiceImplementation;
     }
 
     @PostMapping("/save")
     public UserModel signupUser(@RequestBody UserModel userModel) throws Exception {
-        return userServiceImpl.signUpUser(userModel);
+        return userServiceImplementation.signUpUser(userModel);
     }
 
     // update
+//    @PutMapping("/{id}")
+//    public UserModel updateUser(@PathVariable long user_ID, @RequestBody UserModel updatedUser) {
+//        UserModel user = findUserById(user_ID);
+//    }
+
     // GetPassword
 }

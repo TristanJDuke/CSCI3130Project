@@ -14,12 +14,9 @@ public class UserServiceImplementation implements UserService {
 
     private final UserRepository userRepository;
 
-    private final TaskService taskServiceImpl;
-
     @Autowired
-    public UserServiceImplementation(UserRepository userRepository, TaskService taskServiceImpl) {
-        this.userRepository=userRepository;
-        this.taskServiceImpl = taskServiceImpl;
+    public UserServiceImplementation(UserRepository userRepository) {
+        this.userRepository = userRepository;
     }
 
     @Override

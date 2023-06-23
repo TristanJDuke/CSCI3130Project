@@ -10,7 +10,7 @@ public class UserModel {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "user_ID")
-    private Long userID;
+    private Long user_ID;
 
     @Column(name = "firstName")
     private String firstName;
@@ -25,13 +25,13 @@ public class UserModel {
     private String password;
 
     @OneToMany(targetEntity = TaskModel.class, cascade = CascadeType.ALL)
-    @JoinColumn(name = "assigned_user_id", referencedColumnName = "user_id")
+    @JoinColumn(name = "assigned_user_ID", referencedColumnName = "user_ID")
     List<TaskModel> Task;
 
     // All args constructor
 
     public UserModel(Long user_ID, String firstName, String lastName, String email, String password) {
-        this.userID = user_ID;
+        this.user_ID = user_ID;
         this.firstName = firstName;
         this.lastName = lastName;
         this.email = email;
@@ -55,27 +55,27 @@ public class UserModel {
     }
 
     public Long getUser_ID() {
-        return userID;
+        return user_ID;
     }
 
     public void setUser_ID(Long user_ID) {
-        userID = user_ID;
+        this.user_ID = user_ID;
     }
 
-    public String getFirst_name() {
+    public String getFirstName() {
         return firstName;
     }
 
-    public void setFirst_name(String first_name) {
-        firstName = first_name;
+    public void setFirstName(String firstName) {
+        this.firstName = firstName;
     }
 
-    public String getLast_name() {
+    public String getLastName() {
         return lastName;
     }
 
-    public void setLast_name(String last_name) {
-        lastName = last_name;
+    public void setLastName(String lastName) {
+        this.lastName = lastName;
     }
 
     public String getEmail() {
