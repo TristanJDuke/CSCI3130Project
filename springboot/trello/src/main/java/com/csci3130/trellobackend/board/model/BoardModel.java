@@ -13,10 +13,10 @@ public class BoardModel {
     @Column(name = "Board_ID")
     private Long boardID;
 
-    @Column(name = "Board_Name")
+    @Column(name = "BoardName")
     private String boardName;
 
-    @Column(name = "Board_Description")
+    @Column(name = "BoardDescription")
     private String boardDescription;
 
 
@@ -27,10 +27,10 @@ public class BoardModel {
     List<ListModel> List;
 
 
-    public BoardModel(Long board_ID, String board_Name, String board_Description) {
-        boardID = board_ID;
-        boardName = board_Name;
-        boardDescription = board_Description;
+    public BoardModel(Long board_ID, String boardName, String boardDescription) {
+        this.boardID = board_ID;
+        this.boardName = boardName;
+        this.boardDescription = boardDescription;
     }
 
     public BoardModel() {
@@ -42,30 +42,28 @@ public class BoardModel {
     }
 
     public void setBoard_ID(Long board_ID) {
-        boardID = board_ID;
+        this.boardID = board_ID;
     }
 
-    public String getBoard_Name() {
+    public String getBoardName() {
         return boardName;
     }
 
-    public void setBoard_Name(String board_Name) {
-        boardName = board_Name;
+    public void setBoardName(String boardName) {
+        this.boardName = boardName;
     }
 
-    public String getBoard_Description() {
+    public String getBoardDescription() {
         return boardDescription;
     }
 
-    public void setBoard_Description(String board_Description) {
-        boardDescription = board_Description;
+    public void setBoardDescription(String boardDescription) {
+        this.boardDescription = boardDescription;
     }
 
     public java.util.List<ListModel> getList() {
         return List;
     }
 
-    public void setList(java.util.List<ListModel> list) {
-        List = list;
-    }
+    public void setList(java.util.List<ListModel> list) {this.List = list;}
 }

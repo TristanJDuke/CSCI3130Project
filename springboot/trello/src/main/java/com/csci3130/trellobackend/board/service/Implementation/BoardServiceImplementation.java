@@ -18,4 +18,9 @@ public class BoardServiceImplementation implements com.csci3130.trellobackend.bo
         return "Board data successfully created";
     }
 
+    @Override
+    public String deleteBoard(Long boardID){
+        boardRepository.deleteById(boardID);
+        return "Board data successfully deleted";
+    }
 }
