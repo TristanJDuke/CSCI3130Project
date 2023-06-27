@@ -38,6 +38,8 @@ export default function Register() {
         passwordConfirmation: Yup.string().oneOf(
             [Yup.ref("password"), null],
             "Passwords must match"),
+        securityAnswer: Yup.string()
+            .required("securityAnswer is required"),
     });
 
     const dispatch = useDispatch();
@@ -52,10 +54,11 @@ export default function Register() {
             email: '',
             password: '',
             passwordConfirmation: '',
+            securityAnswer: '',
         },
         validationSchema: RegisterSchema,
         onSubmit: async (values) => {
-            const { email, password, firstName, lastName } = values;
+            const { email, password, firstName, lastName, securityAnswer } = values;
             console.log(values);
 
             dispatch(
@@ -64,6 +67,7 @@ export default function Register() {
                     lastName,
                     email,
                     password,
+                    securityAnswer,
                 })
             );
 
@@ -148,6 +152,15 @@ export default function Register() {
                             helperText={
                                 touched.passwordConfirmation && errors.passwordConfirmation
                             }
+                        />
+                                <Typography variant="subtitle2"> What is the name of your first pet?</Typography>
+                        <TextField
+                            fullWidth
+                            label="Answer"
+                            {...getFieldProps("securityAnswer"
+                            )}
+                            error={Boolean(touched.securityAnswer && errors.securityAnswer)}
+                            helperText={touched.securityAnswer && errors.securityAnswer}
                         />
 
                         <LoadingButton loading={isSubmitting} fullWidth variants="contained" type="submit">Submit</LoadingButton>
