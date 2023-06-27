@@ -7,10 +7,5 @@ import org.springframework.stereotype.Repository;
 @Repository
 public interface UserRepository extends JpaRepository<UserModel, Long> {
 
-    UserModel findByuserID(Long userID);
-
-    UserModel findByemail(String email);
-
-
 
 }

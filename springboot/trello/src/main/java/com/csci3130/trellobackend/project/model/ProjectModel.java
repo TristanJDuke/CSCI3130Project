@@ -13,16 +13,16 @@ import java.util.List;
 
         @Id
         @GeneratedValue(strategy = GenerationType.IDENTITY)
-        @Column(name = "Project_ID")
+        @Column(name = "project_ID")
         private Long projectID;
 
-        @Column(name = "Project_Name")
+        @Column(name = "projectName")
         private String projectName;
 
-        @Column(name = "Project_Description")
+        @Column(name = "projectDescription")
         private String projectDescription;
 
-        @Column(name = "Create_Date")
+        @Column(name = "createDate")
         private Date createDate;
 
 
@@ -37,11 +37,11 @@ import java.util.List;
 
 
     //all args constructor
-    public ProjectModel(Long project_ID, String project_Name, String project_Description, Date create_Date) {
-        projectID = project_ID;
-        projectName = project_Name;
-        projectDescription = project_Description;
-        createDate = create_Date;
+    public ProjectModel(Long project_ID, String projectName, String projectDescription, Date createDate) {
+        this. projectID = project_ID;
+        this. projectName = projectName;
+        this. projectDescription = projectDescription;
+        this. createDate = createDate;
     }
 
     //no arg constructor
@@ -56,45 +56,41 @@ import java.util.List;
     }
 
     public void setMembership(List<MembershipModel> membership) {
-        Membership = membership;
+        this. Membership = membership;
     }
 
     public List<BoardModel> getBoards() {
         return Boards;
     }
 
-    public void setBoards(List<BoardModel> boards) {
-        Boards = boards;
+    public void setBoards(List<BoardModel> boards) {this.Boards = boards;
     }
 
     public Long getProject_ID() {
         return projectID;
     }
 
-    public void setProject_ID(Long project_ID) {projectID = project_ID;
+    public void setProject_ID(Long project_ID) {this. projectID = project_ID;
     }
 
-    public String getProject_Name() {
+    public String getProjectName() {
         return projectName;
     }
 
-    public void setProject_Name(String project_Name) {
-        projectName = project_Name;
+    public void setProjectName(String projectName) {this. projectName = projectName;
     }
 
-    public String getProject_Description() {
+    public String getProjectDescription() {
         return projectDescription;
     }
 
-    public void setProject_Description(String project_Description) {
-        projectDescription = project_Description;
+    public void setProjectDescription(String projectDescription) {this. projectDescription = projectDescription;
     }
 
-    public Date getCreate_Date() {
+    public Date getCreateDate() {
         return createDate;
     }
 
-    public void setCreate_Date(Date create_Date) {
-        createDate = create_Date;
+    public void setCreateDate(Date createDate) {this. createDate = createDate;
     }
 }

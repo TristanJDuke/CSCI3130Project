@@ -9,7 +9,7 @@ import java.util.List;
 public class UserModel {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "user_ID")
+    @Column(name = "userID")
     private Long userID;
 
     @Column(name = "firstName")
@@ -24,18 +24,22 @@ public class UserModel {
     @Column(name = "password")
     private String password;
 
+    @Column(name = "safequestion")
+    private String safequestion;
+
     @OneToMany(targetEntity = TaskModel.class, cascade = CascadeType.ALL)
-    @JoinColumn(name = "assigned_user_id", referencedColumnName = "user_id")
+    @JoinColumn(name = "assigned_userID", referencedColumnName = "userID")
     List<TaskModel> Task;
 
     // All args constructor
 
-    public UserModel(Long user_ID, String firstName, String lastName, String email, String password) {
-        this.userID = user_ID;
+    public UserModel(Long userID, String firstName, String lastName, String email, String password, String safequestion) {
+        this.userID = userID;
         this.firstName = firstName;
         this.lastName = lastName;
         this.email = email;
         this.password = password;
+        this.safequestion = safequestion;
     }
 
     // No args constructor
@@ -54,28 +58,28 @@ public class UserModel {
         this.Task = Task;
     }
 
-    public Long getUser_ID() {
+    public Long getUserID() {
         return userID;
     }
 
-    public void setUser_ID(Long user_ID) {
-        userID = user_ID;
+    public void setUserID(Long userID) {
+        this.userID = userID;
     }
 
-    public String getFirst_name() {
+    public String getFirstName() {
         return firstName;
     }
 
-    public void setFirst_name(String first_name) {
-        firstName = first_name;
+    public void setFirstName(String firstName) {
+        this.firstName = firstName;
     }
 
-    public String getLast_name() {
+    public String getLastName() {
         return lastName;
     }
 
-    public void setLast_name(String last_name) {
-        lastName = last_name;
+    public void setLastName(String lastName) {
+        this.lastName = lastName;
     }
 
     public String getEmail() {
@@ -92,5 +96,13 @@ public class UserModel {
 
     public void setPassword(String password) {
         this.password = password;
+    }
+
+    public String getSafequestion() {
+        return safequestion;
+    }
+
+    public void setSafequestion(String safequestion) {
+        this.safequestion = safequestion;
     }
 }
