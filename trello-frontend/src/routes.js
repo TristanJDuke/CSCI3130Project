@@ -13,19 +13,19 @@ export default function Router() {
             children: [
 
                 {
-                    path: "login",
-                    element: <Login />,
+                    path: "/login",
+                    element: <Login/>,
                 },
                 {
-                    path: "register",
+                    path: "/register",
                     element: <Register />
                 },
                 {
-                    path: "home",
+                    path: "/home",
                     element: <Register />
                 },
                 {
-                    path: "createworkspacePage",
+                    path: "/createworkspacePage",
                      element: <CreateworkspacePage/>
                 },
                 
