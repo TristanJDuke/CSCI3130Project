@@ -23,6 +23,6 @@ function CreateworkspacePage() {
     return (
         <CreateworkspaceForm createworkspace={createworkspaceHandler} />
     );
-};
+}
 
 export default CreateworkspacePage;
