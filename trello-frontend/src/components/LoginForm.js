@@ -3,7 +3,7 @@ import { Form, FormikProvider, useFormik } from "formik";
 import { Button, TextField, Grid, Box } from "@mui/material";
 import * as Yup from "yup";
 import { LoadingButton } from '@mui/lab';
-import {Link} from "react-router-dom";
+import { Link } from "react-router-dom";
 
 function LoginForm({ onLogin }) {
   const LoginSchema = Yup.object().shape({
@@ -48,6 +48,7 @@ function LoginForm({ onLogin }) {
               size="small"
               sx={{ width: 300 }}
               {...getFieldProps("password")}
+              type = "password"
               error={Boolean(touched.password && errors.password)}
               helperText={touched.password && errors.password}
             />
@@ -58,9 +59,6 @@ function LoginForm({ onLogin }) {
                 Login
               </LoadingButton>
             </Box>
-          </Grid>
-          <Grid>
-          <Link to= "/register">Don't have an account? Sign up </Link>
           </Grid>
         </Grid>
       </Form>

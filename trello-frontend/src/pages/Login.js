@@ -3,9 +3,10 @@ import { useNavigate } from 'react-router-dom';
 import React, { useState } from 'react';
 import { Provider } from 'react-redux';
 import { store } from '../store/index';
-import { Box } from "@mui/material";
 import { useDispatch } from 'react-redux';
 import { setUser } from '../store/slices/user/UserSlice';
+import {  Grid, Box } from "@mui/material";
+import { Link } from "react-router-dom";
 
 function LoginPage() {
   const dispatch = useDispatch();
@@ -31,6 +32,7 @@ function LoginPage() {
       } else {
         // Login failed
         console.log('Login failed');
+        setErrorMessage('An error occurred. Please try again later.');
       }
     } catch (error) {
       console.log('Error:', error);
@@ -38,8 +40,6 @@ function LoginPage() {
     finally {
        setSubmitting(false);
     }
-    
-  
   }
 
   return (
@@ -48,8 +48,15 @@ function LoginPage() {
         <Box textAlign="center">
           <h1> Trello </h1>
           <LoginForm onLogin={handleSubmit} />
-          {errorMessage && <p>{errorMessage}</p>} {/* Display error message if it exists */}
+          {errorMessage && <p>{errorMessage}</p>}
+          <Grid item xs={12} sx={{ marginTop: '16px' }}>
+            <Link to="/forgotPassword">Forgot Password</Link>
+          </Grid>
+          <Grid item xs={12} sx={{ marginTop: '16px' }}>
+            <Link to="/register">Don't have an account? Sign up</Link>
+          </Grid>
         </Box>
+        
       </div>
     </Provider>
   );
