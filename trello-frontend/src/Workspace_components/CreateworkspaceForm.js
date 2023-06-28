@@ -2,8 +2,6 @@ import { Button, TextField, Typography } from '@mui/material';
 import React, { useRef } from 'react';
 
 function CreateworkspaceForm(props) {
-
-
     const titleRef = useRef();
     const descriptionRef = useRef();
     let userIdVal = localStorage.getItem("userID");
@@ -19,20 +17,22 @@ function CreateworkspaceForm(props) {
     };
 
     return (
-        <section style={{ marginTop: '32px' }}>
-            <Typography variant='h2' component='h2'>Create New WorkSpace</Typography>
+        <section style={{ marginTop: '32px' ,display: 'flex', justifyContent: 'center', alignItems: 'center', flexDirection: 'column', gap: '16px' }}>
+            <Typography variant='h4' component='h4' >Let's Build a Workspace</Typography>
+        
             <form onSubmit={createworkspaceHandler}>
                 <TextField
                     id='spaceName'
-                    placeholder='Name'
+                    placeholder='Workspace Name'
                     variant='outlined'
                     required
-                    fullWidth
+                    
                     margin='dense'
                     inputRef={titleRef} />
+                   
                 <TextField
                     id='spaceDesp'
-                    placeholder='Description'
+                    placeholder='Workspace Description'
                     variant='outlined'
                     multiline
                     rows={4}
@@ -42,7 +42,7 @@ function CreateworkspaceForm(props) {
                     inputRef={descriptionRef} />
 
                 <Button type='submit' variant='contained' color='primary' sx={{ marginTop: '16px' }}>
-                    Create Workspace
+                    Continue
                 </Button>
             </form>
         </section>
