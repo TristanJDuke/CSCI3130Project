@@ -1,20 +1,22 @@
-import {Provider} from "react-redux";
+import "./App.css";
+import { store } from "./store";
+import { Provider } from "react-redux";
 import { BrowserRouter } from 'react-router-dom';
-import './App.css';
 import Router from "./routes";
-import {store} from "./store";
-import LoginPage from "./pages/Login";
+import { ToastContainer } from "react-toastify";
 
 function App() {
-  return (
-      <>
-          <Provider store={store}>
-              <BrowserRouter>
-                  <Router />
-              </BrowserRouter>
-          </Provider>
-      </>
-  );
+    return (
+        <>
+            <Provider store={store}>
+                <ToastContainer />
+                <BrowserRouter>
+                    <Router />
+                </BrowserRouter>
+            </Provider>
+        </>
+    );
 }
 
 export default App;
+

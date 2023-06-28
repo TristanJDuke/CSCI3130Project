@@ -1,82 +1,62 @@
-import { useNavigate } from "react-router-dom";
-import React, { useState } from 'react';
-import { Provider } from 'react-redux';
-import { store } from '../store/index';
-import {Box, Grid, TextField} from "@mui/material";
-import { useDispatch } from 'react-redux';
-import { setUser } from '../store/slices/user/UserSlice';
-import {Form, FormikProvider, useFormik} from "formik";
 import * as Yup from "yup";
-import {LoadingButton} from "@mui/lab";
+import { Form, FormikProvider, useFormik } from "formik";
+import { LoadingButton } from "@mui/lab";
+import {Box, Grid, Stack, TextField} from "@mui/material";
+import { useNavigate } from "react-router-dom";
+import { useDispatch } from "react-redux";
+import { authenticateUser } from "../store/slices/user/UserThunk";
+import { toast } from "react-toastify";
 
-
-
-function LoginPage() {
-
-    const navigate = useNavigate();
-    const dispatch = useDispatch();
-    const [errorMessage, setErrorMessage] = useState(""); // State variable for error message
-
+export default function Login() {
     const LoginSchema = Yup.object().shape({
         email: Yup.string()
             .email("Email must be a valid email address")
             .required("Email is required"),
         password: Yup.string().required("Password is required"),
-
     });
 
+    const navigate = useNavigate()
+    const dispatch = useDispatch()
+
     const formik = useFormik({
-
         initialValues: {
-            email: '',
-            password: '',
+            email: "",
+            password: "",
         },
-
         validationSchema: LoginSchema,
-        onSubmit: (values, { setSubmitting }) => {
-            //onLogin(values, setSubmitting);
-        }
+        onSubmit: async (values) => {
+            const { email, password } = values;
+            console.log(email, password);
+            dispatch(
+                authenticateUser({
+                    email,
+                    password,
+                })
+            )
+                .then((response) => {
+                    const { payload } = response;
+
+                    if (!payload) {
+                        toast.error("Something went wrong! Try again later");
+                        return;
+                    }
+
+                    if (payload["status"] !== "SUCCESS") {
+                        toast.error(payload["message"]);
+                        return;
+                    }
+
+                    localStorage.setItem("token", payload["data"]["token"]);
+
+                    navigate("/home");
+                })
+                .catch((error) => {
+                    console.log(error);
+                });
+        },
     });
 
     const { errors, touched, isSubmitting, handleSubmit, getFieldProps } = formik;
-
-
-    // async function handleSubmit(values, setSubmitting) {
-    //     const { email, password } = values;
-    //
-    //     try {
-    //         const response = await fetch('http://localhost:3000/workspace/login', {
-    //             method: 'POST',
-    //             body: JSON.stringify({ email, password }),
-    //             headers: {
-    //                 'Content-Type': 'application/json',
-    //             },
-    //         });
-    //
-    //
-    //
-    //         if (response.ok) {
-    //             // Login successful
-    //             dispatch(setUser({ email, password }));
-    //             navigate.replace('/home');
-    //
-    //         } else {
-    //
-    //             // Login failed
-    //             console.log('Login failed');
-    //
-    //         }
-    //
-    //     } catch (error) {
-    //         console.log('Error:', error);
-    //     }
-    //
-    //     finally {
-    //         setSubmitting(false);
-    //     }
-    //
-    // }
-
 
     return (
         <FormikProvider value={formik}>
@@ -124,7 +104,6 @@ function LoginPage() {
                 </Box>
             </div>
         </FormikProvider>
-        
+
     );
 }
-export default LoginPage;
