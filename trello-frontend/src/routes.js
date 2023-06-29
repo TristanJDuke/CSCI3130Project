@@ -11,7 +11,10 @@ export default function Router() {
             path: "/",
             element: <LogoOnlyLayout />,
             children: [
-
+                {
+                    path: "/", // Set the path to "/"
+                    element: <Login />, // Render the Login component
+                },
                 {
                     path: "/login",
                     element: <Login/>,
