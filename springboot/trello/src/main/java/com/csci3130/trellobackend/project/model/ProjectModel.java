@@ -1,10 +1,9 @@
 package com.csci3130.trellobackend.project.model;
 
 import com.csci3130.trellobackend.board.model.BoardModel;
-import com.csci3130.trellobackend.membership.model.MembershipModel;
+import com.csci3130.trellobackend.user.model.UserModel;
 
 import javax.persistence.*;
-import java.util.Date;
 import java.util.List;
 
 @Entity
@@ -22,13 +21,10 @@ import java.util.List;
         @Column(name = "projectDescription")
         private String projectDescription;
 
-        @Column(name = "createDate")
-        private Date createDate;
 
-
-    @OneToMany(targetEntity = MembershipModel.class, cascade = CascadeType.ALL)
+    @OneToMany(targetEntity = UserModel.class,cascade = CascadeType.ALL)
     @JoinColumn(name = "assign_project_id", referencedColumnName = "project_id")
-    List<MembershipModel> Membership;
+    List<UserModel> Users;
 
     @OneToMany(targetEntity = BoardModel.class, cascade = CascadeType.ALL)
     @JoinColumn(name = "assign_project_id", referencedColumnName = "project_id")
@@ -37,11 +33,10 @@ import java.util.List;
 
 
     //all args constructor
-    public ProjectModel(Long project_ID, String projectName, String projectDescription, Date createDate) {
+    public ProjectModel(Long project_ID, String projectName, String projectDescription) {
         this. projectID = project_ID;
         this. projectName = projectName;
         this. projectDescription = projectDescription;
-        this. createDate = createDate;
     }
 
     //no arg constructor
@@ -51,12 +46,12 @@ import java.util.List;
 
     //Getter and Setter
 
-    public List<MembershipModel> getMembership() {
-        return Membership;
+    public List<UserModel> getUsers() {
+        return Users;
     }
 
-    public void setMembership(List<MembershipModel> membership) {
-        this. Membership = membership;
+    public void setUsers(List<UserModel> users) {
+        Users = users;
     }
 
     public List<BoardModel> getBoards() {
@@ -85,12 +80,5 @@ import java.util.List;
     }
 
     public void setProjectDescription(String projectDescription) {this. projectDescription = projectDescription;
-    }
-
-    public Date getCreateDate() {
-        return createDate;
-    }
-
-    public void setCreateDate(Date createDate) {this. createDate = createDate;
     }
 }

@@ -1,6 +1,5 @@
 package com.csci3130.trellobackend.task.model;
 
-import com.csci3130.trellobackend.comment.model.CommentModel;
 import com.csci3130.trellobackend.user.model.UserModel;
 
 import javax.persistence.*;
@@ -39,13 +38,6 @@ public class TaskModel {
 
 
 
-    @OneToMany(targetEntity = CommentModel.class, cascade = CascadeType.ALL)
-    @JoinColumn(name = "assigned_task_id", referencedColumnName = "task_id")
-    List<CommentModel> Comment;
-
-
-
-
 
     //Construction
 
@@ -63,13 +55,6 @@ public class TaskModel {
     public TaskModel() {
     }
 
-    public List<CommentModel> getComment() {
-        return Comment;
-    }
-
-    public void setComment(List<CommentModel> comment) {
-        Comment = comment;
-    }
 
     public Long getTask_ID() {
         return taskID;

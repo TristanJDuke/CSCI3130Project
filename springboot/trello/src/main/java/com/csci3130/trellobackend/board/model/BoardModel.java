@@ -1,6 +1,6 @@
 package com.csci3130.trellobackend.board.model;
 
-import com.csci3130.trellobackend.list.controller.model.ListModel;
+import com.csci3130.trellobackend.task.model.TaskModel;
 
 import javax.persistence.*;
 import java.util.List;
@@ -13,18 +13,18 @@ public class BoardModel {
     @Column(name = "Board_ID")
     private Long boardID;
 
-    @Column(name = "BoardName")
+    @Column(name = "boardName")
     private String boardName;
 
-    @Column(name = "BoardDescription")
+    @Column(name = "boardDescription")
     private String boardDescription;
 
 
 
 
-    @OneToMany(targetEntity = ListModel.class, cascade = CascadeType.ALL)
+    @OneToMany(targetEntity = TaskModel.class, cascade = CascadeType.ALL)
     @JoinColumn(name = "assigned_board_id", referencedColumnName = "board_id")
-    List<ListModel> List;
+    List<TaskModel> Task;
 
 
     public BoardModel(Long board_ID, String boardName, String boardDescription) {
@@ -61,9 +61,11 @@ public class BoardModel {
         this.boardDescription = boardDescription;
     }
 
-    public java.util.List<ListModel> getList() {
-        return List;
+    public List<TaskModel> getTask() {
+        return Task;
     }
 
-    public void setList(java.util.List<ListModel> list) {this.List = list;}
+    public void setTask(List<TaskModel> task) {
+        Task = task;
+    }
 }
