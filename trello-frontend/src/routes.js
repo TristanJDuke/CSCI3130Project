@@ -1,9 +1,12 @@
 import LogoOnlyLayout from "./layout/LogoOnlyLayout";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
-import CreateworkspacePage from "./Workspace_pages/Createworkspace";
-import { useRoutes } from "react-router-dom";
+import Home from "./pages/Home";
+//import CreateworkspacePage from "./Workspace_pages/Createworkspace";
+import Workspaces from './pages/Workspaces';
 import ForgotPassword from "./pages/ForgotPassword";
+import WorkspacePage from "./pages/WorkspacePage";
+import { useRoutes } from "react-router-dom";
 
 export default function Router() {
     return useRoutes([
@@ -25,16 +28,24 @@ export default function Router() {
                 },
                 {
                     path: "/home",
-                    element: <Register />
+                    element: <Home />
                 },
                 {
                     path: "/forgotPassword",
                     element: <ForgotPassword/>
                 },
+                // {
+                //     path: "/createworkspacePage",
+                //     element: <CreateworkspacePage/>
+                // },
                 {
-                    path: "/createworkspacePage",
-                    element: <CreateworkspacePage/>
+                    path: "/Workspaces",
+                    element: <Workspaces/>
                 },
+                {
+                    path: '/workspace/:workspaceId',
+                    element: <WorkspacePage />
+                }
                 
             ],
         },
