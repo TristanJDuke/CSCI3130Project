@@ -55,8 +55,9 @@ function LoginPage() {
           <Grid item xs={12} sx={{ marginTop: '16px' }}>
             <Link to="/register">Don't have an account? Sign up</Link>
           </Grid>
+          <Link to="/workspaces">Go to Workspaces</Link>
         </Box>
-        
+
       </div>
     </Provider>
   );
