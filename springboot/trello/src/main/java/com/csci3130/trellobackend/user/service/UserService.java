@@ -8,7 +8,9 @@ public interface UserService {
      UserModel signUpUser(UserModel userModel) throws Exception;
      List<UserModel> getAllUsers();
 
-     String findPasswordByID(Long userID);
+     String findPasswordByEmail(String email);
 
-     String findSafequestionByID(Long userID);
+     String findSafequestionByEmail(String email);
+
+     UserModel authenticateUser(String email, String password);
 }

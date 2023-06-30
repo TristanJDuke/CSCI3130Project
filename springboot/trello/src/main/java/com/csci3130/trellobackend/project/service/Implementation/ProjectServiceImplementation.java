@@ -18,4 +18,9 @@ public class ProjectServiceImplementation implements ProjectService {
         return "Project data successfully created";
     }
 
+    @Override
+    public String deleteProject(Long projectID){
+        projectRepository.deleteById(projectID);
+        return "Project data successfully deleted";
+    }
 }
