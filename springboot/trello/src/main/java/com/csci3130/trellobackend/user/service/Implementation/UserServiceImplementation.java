@@ -4,11 +4,9 @@ import com.csci3130.trellobackend.user.model.UserModel;
 import com.csci3130.trellobackend.user.repository.UserRepository;
 import com.csci3130.trellobackend.user.service.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.security.crypto.bcrypt.BCrypt;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
-import java.util.Optional;
 
 @Service
 public class UserServiceImplementation implements UserService {
@@ -80,5 +78,18 @@ public class UserServiceImplementation implements UserService {
 
         // If the password verification is successful, return the user object
         return user;
+    }
+
+
+    public boolean forgotPassword(String email, String answer, String newPass) {
+
+        UserModel user = userRepository.findByEmail(email);
+        if (user.getSafequestion().equals(answer)) {
+            user.setPassword(newPass);
+            userRepository.save(user);
+            return true;
+        } else {
+            return false;
+        }
     }
 }

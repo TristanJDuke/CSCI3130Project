@@ -7,7 +7,7 @@ import { ArrowBack } from '@mui/icons-material';
 const WorkspacePage = () => {
     const [workspaces, setWorkspaces] = useState([]);
     const { workspaceId } = useParams();
-    const [boards, setBoards] = useState([]);
+    const [boards, setBoards, deleteBoards] = useState([]);
     const [newBoardTitle, setNewBoardTitle] = useState('');
     const [newTaskTitles, setNewTaskTitles] = useState({});
 
@@ -23,9 +23,18 @@ const WorkspacePage = () => {
         if (newBoardTitle.trim() !== '') {
             setBoards([...boards, { title: newBoardTitle, tasks: [] }]);
             setNewBoardTitle('');
+
+            
         }
     };
 
+
+    const handleDeleteBoard = () => {
+        if (newBoardTitle.trim() !== '') {
+            deleteBoards([...boards, { title: newBoardTitle, tasks: [] }]);
+            setNewBoardTitle('');
+        }
+    };
     const handleCreateTask = (boardIndex) => {
         if (newTaskTitles[boardIndex]?.trim() !== '') {
             const updatedBoards = [...boards];
@@ -36,12 +45,6 @@ const WorkspacePage = () => {
             setBoards(updatedBoards);
             setNewTaskTitles((prevTitles) => ({ ...prevTitles, [boardIndex]: '' }));
         }
-    };
-
-    const handleDeleteBoard = (boardIndex) => {
-        const updatedBoards = [...boards];
-        updatedBoards.splice(boardIndex, 1);
-        setBoards(updatedBoards);
     };
 
     return (

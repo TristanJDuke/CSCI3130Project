@@ -15,4 +15,6 @@ public interface UserService {
 
 
      UserModel authenticateUser(String email, String password);
+
+     boolean forgotPassword(String email, String answer, String password);
 }

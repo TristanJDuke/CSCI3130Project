@@ -34,16 +34,31 @@ public class UserController {
         return userServiceImplementation.findPasswordByEmail(email);
     }
 
+    @CrossOrigin(origins = "*")
     @GetMapping("/get_safequestion")
     public String findSafequestionByEmail(@PathVariable String email)
     {
         return userServiceImplementation.findSafequestionByEmail(email);
     }
 
+//
+//    @PostMapping("/setPassword")
+//    public String
+//
+//    @GetMapping("/validate")
+//    public String validate (@PathVariable String email, @PathVariable String anaswer){
+//
+//        user
+//    }
 
 
-
-
+    @PutMapping("/forgot")
+    public boolean forgotPassword(@RequestBody Map<String, String> body) {
+        String email = body.get("email");
+        String answer = body.get("answer");
+        String password = body.get("password");
+        return  userServiceImplementation.forgotPassword(email,answer,password);
+    }
 
 
     @GetMapping("/getAll")
