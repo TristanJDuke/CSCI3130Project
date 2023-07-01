@@ -42,15 +42,15 @@ const WorkspacePage = () => {
             <Typography variant="h4">Workspace: {workspaceId}</Typography>
 
 
-                 <Grid item xs={3}>
+            <Grid item xs={3}>
                 <Link  to={`/workspace/${workspaceId}/invite`}>
                     <Button variant="contained" >
                         Invite Members to workspace
                     </Button>
 
-                    </Link>
+                </Link>
 
-                    </Grid>
+            </Grid>
              
                  
 
