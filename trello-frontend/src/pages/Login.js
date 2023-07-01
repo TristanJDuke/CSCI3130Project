@@ -26,7 +26,6 @@ function LoginPage() {
       });
 
       if (response.ok) {
-        // Login successful
         dispatch(setUser({ email, password }));
         
 

@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { Container, Typography, Button, TextField, Grid, Paper } from '@mui/material';
-
+import { AppBar, Toolbar, IconButton } from '@mui/material';
+import { ArrowBack } from '@mui/icons-material';
 
 const WorkspacePage = () => {
     const [workspaces, setWorkspaces] = useState([]);
@@ -37,23 +38,31 @@ const WorkspacePage = () => {
         }
     };
 
+    const handleDeleteBoard = (boardIndex) => {
+        const updatedBoards = [...boards];
+        updatedBoards.splice(boardIndex, 1);
+        setBoards(updatedBoards);
+    };
+
     return (
         <Container>
+            <AppBar position="static">
+                <Toolbar>
+                    <IconButton edge="start" color="inherit" aria-label="back" component={Link} to="/workspaces">
+                        <ArrowBack />
+                    </IconButton>
+                    <Typography variant="h6">back</Typography>
+                </Toolbar>
+            </AppBar>
             <Typography variant="h4">Workspace: {workspaceId}</Typography>
 
-
-                 <Grid item xs={3}>
-                <Link  to={`/workspace/${workspaceId}/invite`}>
-                    <Button variant="contained" >
+            <Grid item xs={3}>
+                <Link to={`/workspace/${workspaceId}/invite`}>
+                    <Button variant="contained">
                         Invite Members to workspace
                     </Button>
-
-                    </Link>
-
-                    </Grid>
-             
-                 
-
+                </Link>
+            </Grid>
 
             <Typography variant="h5" sx={{ mt: 4 }}>
                 Create New Board
@@ -101,6 +110,11 @@ const WorkspacePage = () => {
                                         Add Task
                                     </Button>
                                 </Grid>
+                                <Grid item xs={2}>
+                                    <Button variant="contained" onClick={() => handleDeleteBoard(index)}>
+                                        Delete Board
+                                    </Button>
+                                </Grid>
                             </Grid>
                         </Paper>
                     </Grid>
@@ -111,3 +125,4 @@ const WorkspacePage = () => {
 };
 
 export default WorkspacePage;
+

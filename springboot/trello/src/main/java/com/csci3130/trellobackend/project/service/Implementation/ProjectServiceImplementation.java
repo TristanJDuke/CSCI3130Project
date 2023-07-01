@@ -3,6 +3,7 @@ package com.csci3130.trellobackend.project.service.Implementation;
 import com.csci3130.trellobackend.project.model.ProjectModel;
 import com.csci3130.trellobackend.project.repository.ProjectRepository;
 import com.csci3130.trellobackend.project.service.ProjectService;
+import com.csci3130.trellobackend.user.model.UserModel;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import com.csci3130.trellobackend.board.model.BoardModel;
@@ -31,10 +32,19 @@ public class ProjectServiceImplementation implements ProjectService {
     }
 
 
+
+
     public String deleteProject(int projectID){
         projectRepository.deleteById(projectID);
         return "Project data successfully deleted";
     }
+    @Override
+    public List<ProjectModel> getUserWorkspaces(int userId) {
+        UserModel user = userRepository.findById((long) userId).orElseThrow(() -> new IllegalArgumentException("User not found"));
+
+        return user.getProjects();
+    }
+
 
     public ProjectModel updateWorkspace(String name, String description, int ID) {
 

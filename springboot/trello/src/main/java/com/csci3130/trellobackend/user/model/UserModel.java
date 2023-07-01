@@ -1,5 +1,6 @@
 package com.csci3130.trellobackend.user.model;
 
+import com.csci3130.trellobackend.project.model.ProjectModel;
 import com.csci3130.trellobackend.task.model.TaskModel;
 import com.csci3130.trellobackend.user.repository.UserRepository;
 
@@ -31,6 +32,11 @@ public class UserModel {
     @OneToMany(targetEntity = TaskModel.class, cascade = CascadeType.ALL)
     @JoinColumn(name = "assigned_userID", referencedColumnName = "userID")
     List<TaskModel> Task;
+
+    @OneToMany(targetEntity = ProjectModel.class, cascade = CascadeType.ALL)
+    @JoinColumn(name = "assign_user_id", referencedColumnName = "userID")
+    private List<ProjectModel> projects;
+
 
     // All args constructor
 
@@ -106,6 +112,15 @@ public class UserModel {
     public void setSafequestion(String safequestion) {
         this.safequestion = safequestion;
     }
+
+    public List<ProjectModel> getProjects() {
+        return projects;
+    }
+
+    public void setProjects(List<ProjectModel> projects) {
+        this.projects = projects;
+    }
+
 
 
 }

@@ -56,6 +56,11 @@ public class ProjectController {
 //        return ResponseEntity.ok("User added successfully");
 //    }
 
+    @GetMapping("/user/{userId}/workspaces")
+    public List<ProjectModel> getUserWorkspaces(@PathVariable("userId") int userId) {
+        return projectService.getUserWorkspaces(userId);
+    }
+
     @CrossOrigin(origins = "*")
     @PutMapping("/project/{ID}")
     public ProjectModel updateWorkspace(@PathVariable int ID, @RequestBody Map<String, String> body) {

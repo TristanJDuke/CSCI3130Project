@@ -58,7 +58,7 @@ export default function Register() {
         },
         validationSchema: RegisterSchema,
         onSubmit: async (values) => {
-            const { email, password, firstName, lastName, securityAnswer } = values;
+            const {email, password, firstName, lastName, securityAnswer} = values;
             console.log(values);
 
             dispatch(
@@ -71,26 +71,31 @@ export default function Register() {
                 })
             );
 
+            try {
+                await fetch('http://localhost:9001/users/save', {
+                    method: 'POST',
+                    body: JSON.stringify({
+                        email,
+                        firstName,
+                        lastName,
+                        password,
+                        securityAnswer,
+                    }),
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                });
 
-        await fetch ('http://localhost:9001/users/save',{
-           method: 'POST',
-           body: JSON.stringify({
-            email,
-            firstName,
-            lastName,
-            password,
-            securityAnswer,
-        }),
-           headers: {
-                'Content-Type': 'application/json'
-           }
-        })
-
-            navigate("/login")
+                // Registration successful, navigate to the login page
+                navigate("/login");
+            } catch (error) {
+                console.error(error);
+                // Handle error if the registration request fails
+            }
         },
     });
 
-    const { errors, touched, isSubmitting, handleSubmit, getFieldProps } = formik;
+        const { errors, touched, isSubmitting, handleSubmit, getFieldProps } = formik;
 
     return (
         <Container maxWidth="sm" sx={{ height: "100%" }}>
