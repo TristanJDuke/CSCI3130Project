@@ -8,6 +8,7 @@ import ForgotPassword from "./pages/ForgotPassword";
 import WorkspacePage from "./pages/WorkspacePage";
 import InviteMembersForm from "./pages/invite";
 import { useRoutes } from "react-router-dom";
+import AuthGuard from "./guard/AuthGuard";
 
 export default function Router() {
     return useRoutes([
@@ -40,10 +41,6 @@ export default function Router() {
                 //     element: <CreateworkspacePage/>
                 // },
                 {
-                    path: "/Workspaces",
-                    element: <Workspaces/>
-                },
-                {
                     path: '/workspace/:workspaceId',
                     element: <WorkspacePage />
                 },
@@ -54,6 +51,36 @@ export default function Router() {
                 
             ],
         },
+        {
+            path: "/Workspaces",
+            element: <AuthGuard />,
+            children: [
+              {
+                index: true,
+                element: <Workspaces/>
+              },
+            ],
+          },
+          {
+            path: "/workspace/:workspaceId",
+            element: <AuthGuard />,
+            children: [
+              {
+                index: true,
+                element: <WorkspacePage />
+              },
+            ],
+          },
+          {
+            path: "/workspace/:workspaceId/invite",
+            element: <AuthGuard />,
+            children: [
+              {
+                index: true,
+                element: <InviteMembersForm />
+              },
+            ],
+          },
     ]);
 }
 

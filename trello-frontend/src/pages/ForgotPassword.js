@@ -37,17 +37,21 @@ function ForgotPassword() {
 
       console.log("reached")
       // Call the backend API to validate the user's answer
-      const response = await fetch(`http://localhost:9001/users/get_safequestion`, {
+      const response = await fetch(`http://localhost:9001/users/validate`, {
         method: 'GET',
-        body: JSON.stringify({ username }),
+        body: JSON.stringify({ username, answer }),
         headers: {
           'Content-Type': 'application/json',
         },
+        
       });
+      console.log("reached")
       const data = await response.json();
+      
+
       if (data.success) {
         // Answer is correct, navigate to the home page
-        navigate('/home');
+        navigate('/createNewPass');
       } else {
         setError('Incorrect answer. Please try again.');
       }
@@ -65,26 +69,24 @@ function ForgotPassword() {
         value={username}
         onChange={(e) => setUsername(e.target.value)}
       />
-      <Grid item xs={12} sx={{ marginTop: '16px' }}>
-       <Button variant="contained" onClick={handleAnswerSubmit} sx={{ width: 300 }}>
-        Continue
-      </Button>
-          </Grid>
-      
-      {question && (
-        <>
-          <p>{question}</p>
-          <TextField
-            label="Answer"
+
+      <Grid>
+
+        <h4> What is the name of your pet?</h4>
+        <TextField
+            label="SecurityAnswer"
             value={answer}
             onChange={(e) => setAnswer(e.target.value)}
           />
-          <Button variant="contained" onClick={handleAnswerSubmit}>
-            Submit
-          </Button>
-        </>
-      )}
-      {error && <p>{error}</p>}
+
+      </Grid>
+      <Grid item xs={12} sx={{ marginTop: '16px' }}>
+       <Button variant="contained" onClick={handleAnswerSubmit} sx={{ width: 300 }}>
+        Submit
+      </Button>
+          </Grid>
+      
+     
       <Grid item xs={12} sx={{ marginTop: '16px' }}>
             <Link to="/login"> Back </Link>
           </Grid>

@@ -64,6 +64,7 @@ const WorkspacePage = () => {
                 </Link>
             </Grid>
 
+
             <Typography variant="h5" sx={{ mt: 4 }}>
                 Create New Board
             </Typography>
@@ -125,4 +126,3 @@ const WorkspacePage = () => {
 };
 
 export default WorkspacePage;
-

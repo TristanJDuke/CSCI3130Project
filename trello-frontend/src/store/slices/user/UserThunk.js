@@ -10,7 +10,7 @@ export const authenticateUser = createAsyncThunk(
         } catch (e) {
             console.error(e);
         }
-        console.log(user);
-        return user;
+        console.log(user.data);
+        return user.data;
     }
 );
