@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
-import { useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import { Container, Typography, Button, TextField, Grid, Paper } from '@mui/material';
 
+
 const WorkspacePage = () => {
+    const [workspaces, setWorkspaces] = useState([]);
     const { workspaceId } = useParams();
     const [boards, setBoards] = useState([]);
     const [newBoardTitle, setNewBoardTitle] = useState('');
@@ -38,6 +40,20 @@ const WorkspacePage = () => {
     return (
         <Container>
             <Typography variant="h4">Workspace: {workspaceId}</Typography>
+
+
+                 <Grid item xs={3}>
+                <Link  to={`/workspace/${workspaceId}/invite`}>
+                    <Button variant="contained" >
+                        Invite Members to workspace
+                    </Button>
+
+                    </Link>
+
+                    </Grid>
+             
+                 
+
 
             <Typography variant="h5" sx={{ mt: 4 }}>
                 Create New Board

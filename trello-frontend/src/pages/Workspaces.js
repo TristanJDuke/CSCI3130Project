@@ -1,6 +1,13 @@
 import React, { useState } from 'react';
 import { Container, Typography, Button, TextField, Grid, Paper, List, ListItem, ListItemText } from '@mui/material';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
+
+import { Provider } from 'react-redux';
+import { store } from '../store/index';
+import { useDispatch } from 'react-redux';
+
+
+
 
 const Workspaces = () => {
     const [workspaces, setWorkspaces] = useState([]);
@@ -16,6 +23,9 @@ const Workspaces = () => {
             setNewWorkspaceName('');
         }
     };
+
+
+    
 
     return (
         <Container>
@@ -37,6 +47,12 @@ const Workspaces = () => {
                 <Grid item xs={3}>
                     <Button variant="contained" onClick={handleCreateWorkspace}>
                         Create Workspace
+                    </Button>
+                </Grid>
+
+                <Grid item xs={3}>
+                    <Button variant="contained" onClick={handleCreateWorkspace}>
+                        workspace description
                     </Button>
                 </Grid>
             </Grid>

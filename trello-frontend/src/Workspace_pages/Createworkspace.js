@@ -9,7 +9,7 @@ function CreateworkspacePage() {
    const history = useNavigate();
 
     function createworkspaceHandler(workspace) {
-        fetch('http://localhost:3000/workspace/save',{
+        fetch('http://localhost:3000/project/save',{
             method: 'POST',
             body: JSON.stringify(workspace),
             headers: {

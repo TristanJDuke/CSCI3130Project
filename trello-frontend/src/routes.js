@@ -6,6 +6,7 @@ import Home from "./pages/Home";
 import Workspaces from './pages/Workspaces';
 import ForgotPassword from "./pages/ForgotPassword";
 import WorkspacePage from "./pages/WorkspacePage";
+import InviteMembersForm from "./pages/invite";
 import { useRoutes } from "react-router-dom";
 
 export default function Router() {
@@ -45,7 +46,11 @@ export default function Router() {
                 {
                     path: '/workspace/:workspaceId',
                     element: <WorkspacePage />
-                }
+                },
+                {
+                    path:'/workspace/:workspaceId/invite',
+                    element: <InviteMembersForm />
+                },
                 
             ],
         },
