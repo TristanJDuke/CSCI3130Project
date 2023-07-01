@@ -59,6 +59,8 @@ public class UserServiceImplementation implements UserService {
         return userModel.getSafequestion();
     }
 
+
+
     public UserModel authenticateUser(String email, String password) {
         // Find users by email
         UserModel user = userRepository.findByEmail(email);
@@ -69,9 +71,9 @@ public class UserServiceImplementation implements UserService {
         }
 
         // Password verification using a password encryption tool such as BCrypt
-        boolean passwordMatch = BCrypt.checkpw(password, user.getPassword());
 
-        if (!passwordMatch) {
+
+        if (!password.equals(user.getPassword())) {
             // If password is not match, then return null;
             return null;
         }

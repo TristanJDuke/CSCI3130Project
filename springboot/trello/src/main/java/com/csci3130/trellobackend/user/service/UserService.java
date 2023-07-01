@@ -12,5 +12,7 @@ public interface UserService {
 
      String findSafequestionByEmail(String email);
 
+
+
      UserModel authenticateUser(String email, String password);
 }

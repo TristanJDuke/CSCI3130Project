@@ -1,19 +1,34 @@
 import React, {useRef} from "react";
 import { Container, Typography, Button, TextField, Grid, Paper } from '@mui/material';
 import {Form, FormikProvider, useFormik} from "formik";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
+import Workspaces from "./Workspaces";
+import { useState } from "react";
+
 
 function InviteMembersForm(props){
-    const emailRef = useRef();
-   
 
+
+    const emailRef = useRef();
+   const navigate  =  useNavigate ();
+   const { workspaceId } = useParams();
+   const [email, setEmail] = useState('');
 
     function InviteMembershandler(event){
-        // event.preventDefault();
+         event.preventDefault();
 
-        // const email = emailRef.current.value;
+        //  const email = emailRef.current.value;
         // const user = {email};
-        // props.InviteMembers(user);
+
+        console.log("reached")
+        
+         fetch(`http://localhost:9001/project/${workspaceId}`,{
+            method: 'PATCH',
+            body: JSON.stringify({email}),
+            headers: {
+                'Content-Type': 'application/json'
+            }
+        }).then(()=> navigate('/workspaces'));
     }
 
 
@@ -22,16 +37,18 @@ function InviteMembersForm(props){
             email:''
         },
 
-        onSubmit: async (values) => {
-            const { email } = values;
-            console.log(values);
+        // onSubmit: async (values) => {
+        //     const { email } = values;
+        //     console.log(values);
 
 
         },
-    });
+    // });
+    );
 
        
-    const { errors, touched, isSubmitting, handleSubmit, getFieldProps } = formik;
+    const { errors, touched, getFieldProps , isSubmitting} = formik;
+    
     return(
         <Container>
 
@@ -49,11 +66,12 @@ function InviteMembersForm(props){
                             {...getFieldProps("email")}
                             error={Boolean(touched.email && errors.email)}
                             helperText={touched.email && errors.email}
+                            value={email}
 
                         />
                 </Grid>
                 <Grid item xs={3}>
-                    <Button variant="contained" type= 'submit' onChange={InviteMembershandler} >
+                    <Button variant="contained" type= 'isSubmitting' onClick={InviteMembershandler} >
                         Invite
                     </Button>
                 </Grid>

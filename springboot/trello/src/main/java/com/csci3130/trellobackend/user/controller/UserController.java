@@ -8,9 +8,11 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/users")
+@CrossOrigin(origins = "*")
 public class UserController {
     private final UserService userServiceImplementation;
 
@@ -19,6 +21,8 @@ public class UserController {
         this.userServiceImplementation = userServiceImplementation;
     }
 
+
+    @CrossOrigin(origins = "*")
     @PostMapping("/save")
     public UserModel signupUser(@RequestBody UserModel userModel) throws Exception {
         return userServiceImplementation.signUpUser(userModel);
@@ -30,11 +34,15 @@ public class UserController {
         return userServiceImplementation.findPasswordByEmail(email);
     }
 
-    @GetMapping("/get_safequestion/{email}")
+    @GetMapping("/get_safequestion")
     public String findSafequestionByEmail(@PathVariable String email)
     {
         return userServiceImplementation.findSafequestionByEmail(email);
     }
+
+
+
+
 
 
 
@@ -44,6 +52,8 @@ public class UserController {
         return userServiceImplementation.getAllUsers();
     }
 
+
+    @CrossOrigin(origins = "*")
     @PostMapping("/login")
     public ResponseEntity<?> login(@RequestBody UserModel userModel) {
         // Get User's password and email.

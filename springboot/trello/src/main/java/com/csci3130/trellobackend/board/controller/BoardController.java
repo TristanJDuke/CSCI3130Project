@@ -21,7 +21,7 @@ public class BoardController {
     }
 
     @DeleteMapping("/delete/{boardID}")
-    public String deleteBoard(@PathVariable Long boardID)
+    public String deleteBoard(@PathVariable int boardID)
     {
         return boardService.deleteBoard(boardID);
     }

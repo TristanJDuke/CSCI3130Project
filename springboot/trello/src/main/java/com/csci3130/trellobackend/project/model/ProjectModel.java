@@ -13,7 +13,7 @@ import java.util.List;
         @Id
         @GeneratedValue(strategy = GenerationType.IDENTITY)
         @Column(name = "project_ID")
-        private Long projectID;
+        private int projectID;
 
         @Column(name = "projectName")
         private String projectName;
@@ -33,7 +33,7 @@ import java.util.List;
 
 
     //all args constructor
-    public ProjectModel(Long project_ID, String projectName, String projectDescription) {
+    public ProjectModel(int project_ID, String projectName, String projectDescription) {
         this. projectID = project_ID;
         this. projectName = projectName;
         this. projectDescription = projectDescription;
@@ -61,11 +61,11 @@ import java.util.List;
     public void setBoards(List<BoardModel> boards) {this.Boards = boards;
     }
 
-    public Long getProject_ID() {
+    public int getProject_ID() {
         return projectID;
     }
 
-    public void setProject_ID(Long project_ID) {this. projectID = project_ID;
+    public void setProject_ID(int project_ID) {this. projectID = project_ID;
     }
 
     public String getProjectName() {
@@ -80,5 +80,13 @@ import java.util.List;
     }
 
     public void setProjectDescription(String projectDescription) {this. projectDescription = projectDescription;
+    }
+
+    public void addMember(UserModel user){
+        Users.add(user);
+    }
+
+    public void addBoard(BoardModel board) {
+        Boards.add(board);
     }
 }

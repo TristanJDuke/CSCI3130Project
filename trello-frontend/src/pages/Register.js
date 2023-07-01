@@ -71,6 +71,21 @@ export default function Register() {
                 })
             );
 
+
+        await fetch ('http://localhost:9001/users/save',{
+           method: 'POST',
+           body: JSON.stringify({
+            email,
+            firstName,
+            lastName,
+            password,
+            securityAnswer,
+        }),
+           headers: {
+                'Content-Type': 'application/json'
+           }
+        })
+
             navigate("/login")
         },
     });

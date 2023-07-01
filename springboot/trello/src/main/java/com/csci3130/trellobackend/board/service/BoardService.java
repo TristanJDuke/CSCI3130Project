@@ -6,5 +6,5 @@ public interface BoardService {
 
     String createBoard(BoardModel boardModel);
 
-    String deleteBoard(Long boardID);
+    String deleteBoard(int boardID);
 }

@@ -11,7 +11,7 @@ public class BoardModel {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "Board_ID")
-    private Long boardID;
+    private int boardID;
 
     @Column(name = "boardName")
     private String boardName;
@@ -27,21 +27,26 @@ public class BoardModel {
     List<TaskModel> Task;
 
 
-    public BoardModel(Long board_ID, String boardName, String boardDescription) {
+    public BoardModel(int board_ID, String boardName, String boardDescription) {
         this.boardID = board_ID;
         this.boardName = boardName;
         this.boardDescription = boardDescription;
     }
 
+    public BoardModel(String title) {
+        this.boardName= title;
+    }
+
     public BoardModel() {
+
     }
 
 
-    public Long getBoard_ID() {
+    public int getBoard_ID() {
         return boardID;
     }
 
-    public void setBoard_ID(Long board_ID) {
+    public void setBoard_ID(int board_ID) {
         this.boardID = board_ID;
     }
 

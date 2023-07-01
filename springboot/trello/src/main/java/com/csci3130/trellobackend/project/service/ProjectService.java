@@ -6,5 +6,5 @@ public interface ProjectService {
 
     String createProject(ProjectModel projectModel) throws Exception;
 
-    String deleteProject(Long projectID);
+    String deleteProject(int projectID);
 }

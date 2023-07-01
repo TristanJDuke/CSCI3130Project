@@ -17,7 +17,7 @@ function LoginPage() {
     const { email, password } = values;
 
     try {
-      const response = await fetch('http://localhost:3000/workspace/login', {
+      const response = await fetch('http://localhost:9001/users/login', {
         method: 'POST',
         body: JSON.stringify({ email, password }),
         headers: {
@@ -28,7 +28,9 @@ function LoginPage() {
       if (response.ok) {
         // Login successful
         dispatch(setUser({ email, password }));
-        navigate('/home');
+        
+
+        navigate("/workspaces")
       } else {
         // Login failed
         console.log('Login failed');

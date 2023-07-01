@@ -1,5 +1,6 @@
 package com.csci3130.trellobackend.project.controller;
 
+import com.csci3130.trellobackend.board.model.BoardModel;
 import com.csci3130.trellobackend.project.model.ProjectModel;
 import com.csci3130.trellobackend.project.service.Implementation.ProjectServiceImplementation;
 import com.csci3130.trellobackend.user.model.UserModel;
@@ -8,9 +9,12 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+import java.util.Map;
 
 
 @RestController
+@CrossOrigin(origins = "*")
 @RequestMapping("/project")
 public class ProjectController {
 
@@ -22,13 +26,14 @@ public class ProjectController {
         this.projectService = projectService;
     }
 
+    @CrossOrigin(origins = "*")
     @PostMapping("/save")
     public String createProject(@RequestBody ProjectModel projectModel){
          return projectService.createProject(projectModel);
     }
 
     @DeleteMapping("/delete/{projectID}")
-    public String deleteProject(@PathVariable Long projectID)
+    public String deleteProject(@PathVariable int projectID)
     {
         return projectService.deleteProject(projectID);
     }
@@ -50,4 +55,32 @@ public class ProjectController {
 //
 //        return ResponseEntity.ok("User added successfully");
 //    }
+
+    @CrossOrigin(origins = "*")
+    @PutMapping("/project/{ID}")
+    public ProjectModel updateWorkspace(@PathVariable int ID, @RequestBody Map<String, String> body) {
+        String title = body.get("title");
+        String description = body.get("description");
+        return projectService.updateWorkspace(title, description, ID);
+    }
+
+    @CrossOrigin(origins = "*")
+    @PatchMapping("/project/{userID}")
+    public ProjectModel addUserToWorkspace(@PathVariable int userID, @RequestBody Map<String, String> body) {
+        String email = body.get("email");
+        return projectService.addUserToWorkspace(userID, email);
+    }
+
+    @PostMapping("addBoard/{ID}")
+    public List<BoardModel> addBoardToWorkspace(@PathVariable int ID, @RequestBody Map<String, String> body) {
+        String title = body.get("title");
+        return projectService.addBoardToWorkspace(ID, title).getBoards();
+    }
+
+    @DeleteMapping("/{workspaceID}/{boardID}")
+    public ProjectModel deleteBoardInWorkspace(@PathVariable int workspaceID, @PathVariable int boardID) {
+        return projectService.deleteBoardInWorkspace(workspaceID, boardID);
+    }
+
+
 }

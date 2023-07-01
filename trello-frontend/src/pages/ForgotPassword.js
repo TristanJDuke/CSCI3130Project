@@ -9,33 +9,37 @@ function ForgotPassword() {
   const [error, setError] = useState('');
   const navigate = useNavigate();
 
-  const handleUsernameSubmit = async () => {
-    try {
-      // Call the backend API to retrieve the security question based on the username
-        const response = await fetch('', {
-        method: 'POST',
-        body: JSON.stringify({ username }),
-        headers: {
-          'Content-Type': 'application/json',
-        },
-      });
-      const data = await response.json();
-      if (data.question) {
-        setQuestion(data.question);
-      } else {
-        setError('Security question not found for the given username.');
-      }
-    } catch (error) {
-      setError('Failed to retrieve security question.');
-    }
-  };
+  // const handleUsernameSubmit = async () => {
+
+    /** we only have one safe question and it same for all we should call the answer and check tfor that answer */
+  //   try {
+  //     // Call the backend API to retrieve the security question based on the username
+  //       const response = await fetch(`http://localhost:9001/users/get_safequestion/${username}`, {
+  //       method: 'GET',
+  //       body: JSON.stringify({ username }),
+  //       headers: {
+  //         'Content-Type': 'application/json',
+  //       },
+  //     });
+  //     const data = await response.json();
+  //     if (data.question) {
+  //       setQuestion(data.question);
+  //     } else {
+  //       setError('Security question not found for the given username.');
+  //     }
+  //   } catch (error) {
+  //     setError('Failed to retrieve security question.');
+  //   }
+  // };
 
   const handleAnswerSubmit = async () => {
     try {
+
+      console.log("reached")
       // Call the backend API to validate the user's answer
-      const response = await fetch('YOUR_BACKEND_API_ENDPOINT', {
-        method: 'POST',
-        body: JSON.stringify({ answer }),
+      const response = await fetch(`http://localhost:9001/users/get_safequestion`, {
+        method: 'GET',
+        body: JSON.stringify({ username }),
         headers: {
           'Content-Type': 'application/json',
         },
@@ -62,7 +66,7 @@ function ForgotPassword() {
         onChange={(e) => setUsername(e.target.value)}
       />
       <Grid item xs={12} sx={{ marginTop: '16px' }}>
-       <Button variant="contained" onClick={handleUsernameSubmit} sx={{ width: 300 }}>
+       <Button variant="contained" onClick={handleAnswerSubmit} sx={{ width: 300 }}>
         Continue
       </Button>
           </Grid>
@@ -87,5 +91,6 @@ function ForgotPassword() {
     </Box>
   );
 }
+
 
 export default ForgotPassword;

@@ -1,6 +1,7 @@
 package com.csci3130.trellobackend.user.model;
 
 import com.csci3130.trellobackend.task.model.TaskModel;
+import com.csci3130.trellobackend.user.repository.UserRepository;
 
 import javax.persistence.*;
 import java.util.List;
@@ -105,4 +106,6 @@ public class UserModel {
     public void setSafequestion(String safequestion) {
         this.safequestion = safequestion;
     }
+
+
 }
