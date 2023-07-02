@@ -1,13 +1,6 @@
 import React, { useState } from 'react';
 import { Container, Typography, Button, TextField, Grid, Paper, List, ListItem, ListItemText } from '@mui/material';
-import { Link, useNavigate } from 'react-router-dom';
-
-import { Provider } from 'react-redux';
-import { store } from '../store/index';
-import { useDispatch } from 'react-redux';
-
-
-
+import { Link } from 'react-router-dom';
 
 const Workspaces = () => {
     const [workspaces, setWorkspaces] = useState([]);
@@ -24,8 +17,11 @@ const Workspaces = () => {
         }
     };
 
-
-    
+    const handleDeleteWorkspace = (index) => {
+        const updatedWorkspaces = [...workspaces];
+        updatedWorkspaces.splice(index, 1);
+        setWorkspaces(updatedWorkspaces);
+    };
 
     return (
         <Container>
@@ -62,19 +58,26 @@ const Workspaces = () => {
             </Typography>
 
             {workspaces.map((workspace, index) => (
-                <Link key={index} to={`/workspace/${workspace}`} style={{ textDecoration: 'none' }}>
+                <div key={index}>
                     <Paper sx={{ p: 2, mt: 2 }}>
-                        <Button variant="outlined" sx={{ textTransform: 'none' }}>
-                            {workspace}
+                        <Link to={`/workspace/${workspace}`} style={{ textDecoration: 'none' }}>
+                            <Button variant="outlined" sx={{ textTransform: 'none' }}>
+                                {workspace}
+                            </Button>
+                        </Link>
+                        <Button variant="contained" color="error" onClick={() => handleDeleteWorkspace(index)}>
+                            Delete
                         </Button>
                         <List>
                             {/* Add your list items here */}
                         </List>
                     </Paper>
-                </Link>
+                </div>
             ))}
         </Container>
     );
 };
 
 export default Workspaces;
+
+

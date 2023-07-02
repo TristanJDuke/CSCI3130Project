@@ -66,10 +66,10 @@ function ForgotPassword() {
         
       });
       console.log("reached")
-      const data = await response.json();
+
       
 
-      if (data.success) {
+      if (response.ok) {
         // Answer is correct, navigate to the home page
         navigate('/login');
       } else {
@@ -120,11 +120,13 @@ function ForgotPassword() {
 
       </Grid>
       <Grid item xs={12} sx={{ marginTop: '16px' }}>
-       <LoadingButton type={isSubmitting} variant="contained" onClick={handleAnswerSubmit} sx={{ width: 300 }}>
+       <LoadingButton type="submit" variant="contained" onClick={handleAnswerSubmit} sx={{ width: 300 }}>
         Submit
       </LoadingButton>   
       </Grid>
-     
+      {error && <p>{error}</p>}
+    
+
       <Grid item xs={12} sx={{ marginTop: '16px' }}>
             <Link to="/login"> Back </Link>
           </Grid>

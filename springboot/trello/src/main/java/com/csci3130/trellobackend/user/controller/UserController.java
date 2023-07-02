@@ -55,7 +55,7 @@ public class UserController {
     @PutMapping("/forgot")
     public boolean forgotPassword(@RequestBody Map<String, String> body) {
         String email = body.get("email");
-        String answer = body.get("answer");
+        String answer = body.get("safequestion");
         String password = body.get("password");
         return  userServiceImplementation.forgotPassword(email,answer,password);
     }

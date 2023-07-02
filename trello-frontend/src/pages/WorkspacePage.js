@@ -7,7 +7,7 @@ import { ArrowBack } from '@mui/icons-material';
 const WorkspacePage = () => {
     const [workspaces, setWorkspaces] = useState([]);
     const { workspaceId } = useParams();
-    const [boards, setBoards, deleteBoards] = useState([]);
+    const [boards, setBoards] = useState([]);
     const [newBoardTitle, setNewBoardTitle] = useState('');
     const [newTaskTitles, setNewTaskTitles] = useState({});
 
@@ -23,18 +23,15 @@ const WorkspacePage = () => {
         if (newBoardTitle.trim() !== '') {
             setBoards([...boards, { title: newBoardTitle, tasks: [] }]);
             setNewBoardTitle('');
-
-            
         }
     };
 
-
-    const handleDeleteBoard = () => {
-        if (newBoardTitle.trim() !== '') {
-            deleteBoards([...boards, { title: newBoardTitle, tasks: [] }]);
-            setNewBoardTitle('');
-        }
+    const handleDeleteBoard = (boardIndex) => {
+        const updatedBoards = [...boards];
+        updatedBoards.splice(boardIndex, 1);
+        setBoards(updatedBoards);
     };
+
     const handleCreateTask = (boardIndex) => {
         if (newTaskTitles[boardIndex]?.trim() !== '') {
             const updatedBoards = [...boards];
@@ -54,7 +51,7 @@ const WorkspacePage = () => {
                     <IconButton edge="start" color="inherit" aria-label="back" component={Link} to="/workspaces">
                         <ArrowBack />
                     </IconButton>
-                    <Typography variant="h6">back</Typography>
+                    <Typography variant="h6">Back</Typography>
                 </Toolbar>
             </AppBar>
             <Typography variant="h4">Workspace: {workspaceId}</Typography>
@@ -66,7 +63,6 @@ const WorkspacePage = () => {
                     </Button>
                 </Link>
             </Grid>
-
 
             <Typography variant="h5" sx={{ mt: 4 }}>
                 Create New Board
@@ -129,3 +125,4 @@ const WorkspacePage = () => {
 };
 
 export default WorkspacePage;
+
