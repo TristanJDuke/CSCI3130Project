@@ -11,12 +11,11 @@ import { LoadingButton } from '@mui/lab';
 
 function ForgotPassword() {
   const [email, setEmail] = useState('');
-  const [question, setQuestion] = useState('');
-  const [answer, setAnswer] = useState('');
-  const [newPass, setnewPass]= useState('');
+  const [password, setpassword]= useState('');
+  const [safequestion, setsafequestion] = useState('');
   const [error, setError] = useState('');
   const navigate = useNavigate();
-  const [showPassword, setShowPassword] = useState(false);
+
 
   const RegisterSchema = Yup.object().shape({
         email: Yup.string()
@@ -29,9 +28,6 @@ function ForgotPassword() {
                 /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*()])/,
                 'Password must contain at least one lowercase letter, one uppercase letter, one number, and one symbol'
             ),
-        passwordConfirmation: Yup.string().oneOf(
-            [Yup.ref("password"), null],
-            "Passwords must match"),
         safequestion: Yup.string()
             .required("securityAnswer is required"),
   });
@@ -40,49 +36,30 @@ function ForgotPassword() {
   const formik = useFormik({
     initialValues: {
         email: '',
-        Newpassword: '',
         safequestion: '',
+        password: '',
     },
     validationSchema: RegisterSchema,
     onSubmit: async (values) => {
-        const {email, password, safequestion} = values;
+        const {email, safequestion, password} = values;
         console.log(values);
 
       }
 
     });
 
-  // const handleUsernameSubmit = async () => {
-
-    /** we only have one safe question and it same for all we should call the answer and check tfor that answer */
-  //   try {
-  //     // Call the backend API to retrieve the security question based on the username
-  //       const response = await fetch(`http://localhost:9001/users/get_safequestion/${username}`, {
-  //       method: 'GET',
-  //       body: JSON.stringify({ username }),
-  //       headers: {
-  //         'Content-Type': 'application/json',
-  //       },
-  //     });
-  //     const data = await response.json();
-  //     if (data.question) {
-  //       setQuestion(data.question);
-  //     } else {
-  //       setError('Security question not found for the given username.');
-  //     }
-  //   } catch (error) {
-  //     setError('Failed to retrieve security question.');
-  //   }
-  // };
-
   const handleAnswerSubmit = async () => {
     try {
 
-      console.log("reached")
+
       // Call the backend API to validate the user's answer
       const response = await fetch('http://localhost:9001/users/forgot',{
         method: 'PUT',
-        body: JSON.stringify({email,answer,newPass}),
+        body: JSON.stringify({
+          email,
+          safequestion,
+          password
+        }),
         headers: {
              'Content-Type': 'application/json'
         }
@@ -112,7 +89,7 @@ function ForgotPassword() {
     <Box textAlign="center">
         <h1> Forgot Password </h1>
       <TextField
-        label="Username"
+        label="Email"
         sx={{ width: 300 }}
         value={email}
         onChange={(e) => setEmail(e.target.value)}
@@ -122,12 +99,10 @@ function ForgotPassword() {
 
         <h4> What is the name of your pet?</h4>
           <TextField
-              fullWidth
-              label="Answer"
-              {...getFieldProps("Security Answer"
-              )}
-              error={Boolean(touched.safequestion && errors.safequestion)}
-              helperText={touched.safequestion && errors.safequestion}
+           label="Answer"
+           sx={{ width: 500 }}
+           value={safequestion}
+           onChange={(e) => setsafequestion(e.target.value)}
           />
 
       </Grid>
@@ -136,14 +111,11 @@ function ForgotPassword() {
 
         <h4> Set New Password</h4>
         <TextField
-         fullWidth
-         type="password"
-         label="Password"
-         {...getFieldProps("newpassword")}
-
-        
-         error={Boolean(touched.password && errors.password)}
-         helperText={touched.password && errors.password}
+           type="password"
+           label="Password"
+           sx={{ width: 600 }}
+           value={password}
+           onChange={(e) => setpassword(e.target.value)}
           />
 
       </Grid>
