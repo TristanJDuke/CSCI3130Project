@@ -19,29 +19,21 @@ function ForgotPassword() {
   const [showPassword, setShowPassword] = useState(false);
 
   const RegisterSchema = Yup.object().shape({
-      firstName: Yup.string()
-          .min(2, "Too Short!")
-          .max(50, "Too Long!")
-          .required("First name required"),
-      lastName: Yup.string()
-          .min(2, "Too Short!")
-          .max(50, "Too Long!")
-          .required("Last name required"),
-      email: Yup.string()
-          .email("Email must be a valid email address")
-          .required("Email is required"),
-      password: Yup.string()
-          .required('Password is required')
-          .min(8, "Too Short!")
-          .matches(
-              /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*()])/,
-              'Password must contain at least one lowercase letter, one uppercase letter, one number, and one symbol'
-          ),
-      passwordConfirmation: Yup.string().oneOf(
-          [Yup.ref("password"), null],
-          "Passwords must match"),
-      securityAnswer: Yup.string()
-          .required("securityAnswer is required"),
+        email: Yup.string()
+            .email("Email must be a valid email address")
+            .required("Email is required"),
+        password: Yup.string()
+            .required('Password is required')
+            .min(8, "Too Short!")
+            .matches(
+                /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*()])/,
+                'Password must contain at least one lowercase letter, one uppercase letter, one number, and one symbol'
+            ),
+        passwordConfirmation: Yup.string().oneOf(
+            [Yup.ref("password"), null],
+            "Passwords must match"),
+        safequestion: Yup.string()
+            .required("securityAnswer is required"),
   });
 
 
@@ -49,11 +41,11 @@ function ForgotPassword() {
     initialValues: {
         email: '',
         Newpassword: '',
-        securityAnswer: '',
+        safequestion: '',
     },
     validationSchema: RegisterSchema,
     onSubmit: async (values) => {
-        const {email, password, securityAnswer} = values;
+        const {email, password, safequestion} = values;
         console.log(values);
 
       }
@@ -134,8 +126,8 @@ function ForgotPassword() {
               label="Answer"
               {...getFieldProps("Security Answer"
               )}
-              error={Boolean(touched.securityAnswer && errors.securityAnswer)}
-              helperText={touched.securityAnswer && errors.securityAnswer}
+              error={Boolean(touched.safequestion && errors.safequestion)}
+              helperText={touched.safequestion && errors.safequestion}
           />
 
       </Grid>
@@ -153,34 +145,6 @@ function ForgotPassword() {
          error={Boolean(touched.password && errors.password)}
          helperText={touched.password && errors.password}
           />
-
-          <TextField
-                fullWidth
-                type={showPassword ? "text" : "password"}
-                label="Confirm Password"
-                {...getFieldProps("passwordConfirmation")}
-                InputProps={{
-                    endAdornment: (
-                        <InputAdornment position="end">
-                            <IconButton
-                                edge="end"
-                                onClick={() => setShowPassword((prev) => !prev)}>
-                                {showPassword ? (
-                                    <VisibilityIcon />
-                                ) : (
-                                    <VisibilityOffIcon />
-                                )}
-                            </IconButton>
-                        </InputAdornment>
-                    ),
-                }}
-                error={Boolean(
-                    touched.passwordConfirmation && errors.passwordConfirmation
-                )}
-                helperText={
-                    touched.passwordConfirmation && errors.passwordConfirmation
-                }
-            />
 
       </Grid>
       <Grid item xs={12} sx={{ marginTop: '16px' }}>

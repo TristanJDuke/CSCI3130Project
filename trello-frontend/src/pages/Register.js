@@ -38,7 +38,7 @@ export default function Register() {
         passwordConfirmation: Yup.string().oneOf(
             [Yup.ref("password"), null],
             "Passwords must match"),
-        securityAnswer: Yup.string()
+        safequestion: Yup.string()
             .required("securityAnswer is required"),
     });
 
@@ -54,11 +54,11 @@ export default function Register() {
             email: '',
             password: '',
             passwordConfirmation: '',
-            securityAnswer: '',
+            safequestion: '',
         },
         validationSchema: RegisterSchema,
         onSubmit: async (values) => {
-            const {email, password, firstName, lastName, securityAnswer} = values;
+            const {email, password, firstName, lastName, safequestion} = values;
             console.log(values);
 
             dispatch(
@@ -67,7 +67,7 @@ export default function Register() {
                     lastName,
                     email,
                     password,
-                    securityAnswer,
+                    safequestion,
                 })
             );
 
@@ -79,7 +79,7 @@ export default function Register() {
                         firstName,
                         lastName,
                         password,
-                        securityAnswer,
+                        safequestion,
                     }),
                     headers: {
                         'Content-Type': 'application/json',
@@ -177,10 +177,10 @@ export default function Register() {
                         <TextField
                             fullWidth
                             label="Answer"
-                            {...getFieldProps("securityAnswer"
+                            {...getFieldProps("safequestion"
                             )}
-                            error={Boolean(touched.securityAnswer && errors.securityAnswer)}
-                            helperText={touched.securityAnswer && errors.securityAnswer}
+                            error={Boolean(touched.safequestion && errors.safequestion)}
+                            helperText={touched.safequestion && errors.safequestion}
                         />
 
                         <LoadingButton loading={isSubmitting} fullWidth variants="contained" type="submit">Submit</LoadingButton>
