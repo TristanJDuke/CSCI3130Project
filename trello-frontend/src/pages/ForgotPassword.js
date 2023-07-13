@@ -4,8 +4,6 @@ import { Link, useNavigate } from 'react-router-dom';
 import * as Yup from "yup";
 import {Form, FormikProvider, useFormik} from "formik";
 
-import VisibilityIcon from "@mui/icons-material/Visibility";
-import VisibilityOffIcon from '@mui/icons-material/VisibilityOff';
 import { LoadingButton } from '@mui/lab';
 
 

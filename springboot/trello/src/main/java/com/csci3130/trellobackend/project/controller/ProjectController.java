@@ -6,13 +6,14 @@ import com.csci3130.trellobackend.project.service.Implementation.ProjectServiceI
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
+
 import java.util.List;
 import java.util.Map;
 
 
 @RestController
-@CrossOrigin(origins = "*")
 @RequestMapping("/project")
+@CrossOrigin(origins = "*")
 public class ProjectController {
 
     private final ProjectServiceImplementation projectService;
@@ -29,15 +30,23 @@ public class ProjectController {
          return projectService.createProject(projectModel);
     }
 
-    @DeleteMapping("/delete/{projectID}")
-    public String deleteProject(@PathVariable int projectID)
+//    @CrossOrigin(origins = "*")
+//    @DeleteMapping("/delete/{projectName}")
+//    @Transactional
+//    public String deleteproject(@PathVariable String projectName)
+//    {
+//        return projectService.deleteproject(projectName);
+//    }
+
+    @CrossOrigin(origins = "*")
+    @DeleteMapping("/delete/{projectid}")
+    public String deleteProject(@PathVariable int projectid)
     {
-        return projectService.deleteProject(projectID);
+        return projectService.deleteProject(projectid);
     }
 
 
-
-
+    @CrossOrigin(origins = "*")
     @GetMapping("/user/{userId}/workspaces")
     public List<ProjectModel> getUserWorkspaces(@PathVariable("userId") int userId) {
         return projectService.getUserWorkspaces(userId);

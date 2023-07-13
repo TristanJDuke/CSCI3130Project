@@ -10,7 +10,9 @@ import com.csci3130.trellobackend.board.model.BoardModel;
 import com.csci3130.trellobackend.board.repository.BoardRepository;
 import com.csci3130.trellobackend.user.repository.UserRepository;
 
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Collections;
 
 @Service
 public class ProjectServiceImplementation implements ProjectService {
@@ -22,20 +24,50 @@ public class ProjectServiceImplementation implements ProjectService {
 
     @Autowired BoardRepository boardRepo;
 
+    ArrayList<Integer> deletedIds = new ArrayList<>();
+
+    ArrayList<Integer> createID = new ArrayList<>();
 
 
+
+    public int generateNewId(){
+        int id = 1;
+        while(createID.contains(id)){
+            id++;
+        }
+        return id;
+    }
 
     @Override
     public String createProject(ProjectModel projectModel){
+        int newId;
+
+        // If a previously deleted ID is available, this ID is used
+        if (!deletedIds.isEmpty()) {
+            Collections.sort(deletedIds);
+            newId = deletedIds.get(0);
+            deletedIds.remove(Integer.valueOf(newId));
+        } else {
+            // Otherwise, generate a new ID based on your requirements
+            newId = generateNewId();
+        }
+
+        projectModel.setProject_ID(newId);
+        createID.add(newId);
         projectRepository.save(projectModel);
         return "Project data successfully created";
     }
 
 
+//    public String deleteproject(String projectName){
+//        projectRepository.deleteByProjectName(projectName);
+//        return "Project data successfully deleted";
+//    }
 
-
-    public String deleteProject(int projectID){
-        projectRepository.deleteById(projectID);
+    public String deleteProject(int projectid){
+        createID.remove(Integer.valueOf(projectid));
+        deletedIds.add(projectid);
+        projectRepository.deleteById(projectid);
         return "Project data successfully deleted";
     }
     @Override

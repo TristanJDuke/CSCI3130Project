@@ -7,7 +7,9 @@ public interface ProjectService {
 
     String createProject(ProjectModel projectModel) throws Exception;
 
-    String deleteProject(int projectID);
+    String deleteProject(int projectid);
+
+//    String deleteproject(String projectName);
 
     List<ProjectModel> getUserWorkspaces(int userId);
 }

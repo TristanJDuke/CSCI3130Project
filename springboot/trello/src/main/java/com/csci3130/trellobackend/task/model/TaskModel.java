@@ -20,11 +20,11 @@ public class TaskModel {
     @Column(name = "description")
     private String description;
 
-    @Column(name = "Create_Date")
-    private Date Create_Date;
+    @Column(name = "CreateDate")
+    private Date CreateDate;
 
-    @Column(name = "Due_Date")
-    private Date Due_Date;
+    @Column(name = "DueDate")
+    private Date DueDate;
 
     @Column(name = "status")
     private String status;
@@ -41,12 +41,12 @@ public class TaskModel {
 
     //Construction
 
-    public TaskModel(Long task_ID, String name, String description, Date create_Date, Date due_Date, String status, String reporter, String label, List<UserModel> users) {
+    public TaskModel(Long task_ID, String name, String description, Date createDate, Date dueDate, String status, String reporter, String label, List<UserModel> users) {
         this.taskID = task_ID;
         this.Name = name;
         this.description = description;
-        this.Create_Date = create_Date;
-        this.Due_Date = due_Date;
+        this.CreateDate = createDate;
+        this.DueDate = dueDate;
         this.status = status;
         this.reporter = reporter;
         this.label = label;
@@ -81,19 +81,19 @@ public class TaskModel {
     }
 
     public Date getCreate_Date() {
-        return Create_Date;
+        return CreateDate;
     }
 
     public void setCreate_Date(Date create_Date) {
-        Create_Date = create_Date;
+        CreateDate = create_Date;
     }
 
     public Date getDue_Date() {
-        return Due_Date;
+        return DueDate;
     }
 
     public void setDue_Date(Date due_Date) {
-        Due_Date = due_Date;
+        DueDate = due_Date;
     }
 
     public String getStatus() {

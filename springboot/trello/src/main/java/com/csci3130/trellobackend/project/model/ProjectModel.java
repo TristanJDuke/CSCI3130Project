@@ -9,11 +9,10 @@ import java.util.List;
 @Entity
     public class ProjectModel {
 
-
-        @Id
         @GeneratedValue(strategy = GenerationType.IDENTITY)
-        @Column(name = "project_ID")
-        private int projectID;
+        @Column(name = "projectid")
+        @Id
+        private int projectid;
 
         @Column(name = "projectName")
         private String projectName;
@@ -23,18 +22,18 @@ import java.util.List;
 
 
     @OneToMany(targetEntity = UserModel.class,cascade = CascadeType.ALL)
-    @JoinColumn(name = "assign_project_id", referencedColumnName = "project_id")
+    @JoinColumn(name = "assign_project_id", referencedColumnName = "projectid")
     List<UserModel> Users;
 
     @OneToMany(targetEntity = BoardModel.class, cascade = CascadeType.ALL)
-    @JoinColumn(name = "assign_project_id", referencedColumnName = "project_id")
+    @JoinColumn(name = "assign_project_id", referencedColumnName = "projectid")
     List<BoardModel> Boards;
 
 
 
     //all args constructor
     public ProjectModel(int project_ID, String projectName, String projectDescription) {
-        this. projectID = project_ID;
+        this. projectid = project_ID;
         this. projectName = projectName;
         this. projectDescription = projectDescription;
     }
@@ -62,10 +61,10 @@ import java.util.List;
     }
 
     public int getProject_ID() {
-        return projectID;
+        return projectid;
     }
 
-    public void setProject_ID(int project_ID) {this. projectID = project_ID;
+    public void setProject_ID(int project_ID) {this. projectid = project_ID;
     }
 
     public String getProjectName() {
