@@ -1,26 +1,60 @@
 package com.trello.board.controller;
 
-import org.junit.jupiter.api.AfterEach;
+import com.csci3130.trellobackend.board.controller.BoardController;
+import com.csci3130.trellobackend.board.model.BoardModel;
+import com.csci3130.trellobackend.board.service.Implementation.BoardServiceImplementation;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.MockitoAnnotations;
+import org.springframework.test.web.servlet.MockMvc;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.when;
 
-import static org.junit.jupiter.api.Assertions.*;
 
 class BoardControllerTest {
 
+    private MockMvc mockMvc;
+
+    @Mock
+    private BoardServiceImplementation boardService;
+
+    @InjectMocks
+    private BoardController boardController;
+
     @BeforeEach
-    void setUp() {
+    public void setup() {
+        MockitoAnnotations.initMocks(this);
     }
 
-    @AfterEach
-    void tearDown() {
+
+    @Test
+    public void CreateBoardTest() throws Exception {
+        // Prepare a board model for testing
+        BoardModel boardModel = new BoardModel();
+        boardModel.setBoardName("Test");
+
+        // Mock the behavior of the boardService.createBoard() method
+        when(boardService.createBoard(any(BoardModel.class))).thenReturn("Done");
+
+        // Call the createBoard() method on the boardController
+        String result = boardController.createBoard(boardModel);
+
+        // Assert the expected result
+        assertEquals("Done", result);
     }
 
     @Test
-    void createBoard() {
-    }
+    public void DeleteBoardTest() throws Exception {
+        // Mock the behavior of the boardService.deleteBoard() method
+        when(boardService.deleteBoard(123)).thenReturn("Done");
 
-    @Test
-    void deleteBoard() {
+        // Call the deleteBoard() method on the boardController
+        String result = boardController.deleteBoard(123);
+
+        // Assert the expected result
+        assertEquals("Done", result);
     }
 }
