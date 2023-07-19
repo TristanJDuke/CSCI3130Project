@@ -3,6 +3,8 @@ package com0.trello;
 import com.csci3130.trellobackend.task.model.TaskModel;
 import com.csci3130.trellobackend.task.repostiry.TaskRepository;
 import com.csci3130.trellobackend.task.service.Implementation.TaskServiceImplementation;
+import com.csci3130.trellobackend.user.model.UserModel;
+import com.csci3130.trellobackend.user.repository.UserRepository;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -18,6 +20,9 @@ import java.util.Date;
 public class TaskTest {
     @Mock
     private TaskRepository taskRepository;
+
+    @Mock
+    private UserRepository userRepository;
 
     @InjectMocks
     private TaskServiceImplementation taskServiceImplementation;

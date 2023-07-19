@@ -20,4 +20,6 @@ public interface TaskService {
     String changeStatus(int taskid, String status);
 
     String changeDate(int taskId, Date duedate);
+
+    String assignMemberToTask(int taskId, String email);
 }

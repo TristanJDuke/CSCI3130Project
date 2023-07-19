@@ -1,6 +1,7 @@
 package com.csci3130.trellobackend.task.model;
 
 import com.csci3130.trellobackend.user.model.UserModel;
+import com.fasterxml.jackson.annotation.JsonFormat;
 
 import javax.persistence.*;
 import java.util.Date;
@@ -11,8 +12,8 @@ public class TaskModel {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "Task_ID")
-    private int taskID;
+    @Column(name = "taskid")
+    private int taskid;
 
     @Column(name = "Name")
     private String Name;
@@ -20,9 +21,11 @@ public class TaskModel {
     @Column(name = "description")
     private String description;
 
+    @JsonFormat(shape=JsonFormat.Shape.STRING, pattern="yyyy-MM-dd")
     @Column(name = "CreateDate")
     private Date CreateDate;
 
+    @JsonFormat(shape=JsonFormat.Shape.STRING, pattern="yyyy-MM-dd")
     @Column(name = "DueDate")
     private Date DueDate;
 
@@ -35,14 +38,18 @@ public class TaskModel {
     @Column(name = "Label")
     private String label;
 
+    @Column(name = "assignedMemberId")
+    private Long assignedMemberId;
+
 
 
 
 
     //Construction
 
-    public TaskModel(int task_ID, String name, String description, Date createDate, Date dueDate, String status, String reporter, String label, List<UserModel> users) {
-        this.taskID = task_ID;
+    public TaskModel(int task_ID, Long assignedMemberId, String name, String description, Date createDate, Date dueDate, String status, String reporter, String label, List<UserModel> users) {
+        this.taskid = task_ID;
+        this.assignedMemberId = assignedMemberId;
         this.Name = name;
         this.description = description;
         this.CreateDate = createDate;
@@ -57,11 +64,11 @@ public class TaskModel {
 
 
     public int getTask_ID() {
-        return taskID;
+        return taskid;
     }
 
     public void setTask_ID(int task_ID) {
-        taskID = task_ID;
+        taskid = task_ID;
     }
 
     public String getName() {
@@ -118,5 +125,13 @@ public class TaskModel {
 
     public void setLabel(String label) {
         label = label;
+    }
+
+    public Long getAssignedMemberId() {
+        return assignedMemberId;
+    }
+
+    public void setAssignedMemberId(Long assignedMemberId) {
+        this.assignedMemberId = assignedMemberId;
     }
 }

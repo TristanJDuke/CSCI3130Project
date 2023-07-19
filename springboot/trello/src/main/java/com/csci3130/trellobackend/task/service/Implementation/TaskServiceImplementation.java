@@ -4,6 +4,7 @@ import com.csci3130.trellobackend.task.model.TaskModel;
 import com.csci3130.trellobackend.task.repostiry.TaskRepository;
 import com.csci3130.trellobackend.task.service.TaskService;
 import com.csci3130.trellobackend.user.model.UserModel;
+import com.csci3130.trellobackend.user.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -15,9 +16,13 @@ import java.util.Optional;
 public class TaskServiceImplementation implements TaskService {
     TaskRepository taskRepository;
 
+    UserRepository userRepository;
+
     @Autowired
-    public TaskServiceImplementation(TaskRepository taskRepository) {
+    public TaskServiceImplementation(TaskRepository taskRepository, UserRepository userRepository) {
+
         this.taskRepository=taskRepository;
+        this.userRepository = userRepository;
     }
 
     @Override
@@ -77,5 +82,10 @@ public class TaskServiceImplementation implements TaskService {
         }catch(NullPointerException e){
             return "Error! Null task object";
         }
+    }
+
+    @Override
+    public String assignMemberToTask(int taskId, String email) {
+        return null;
     }
 }

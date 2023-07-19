@@ -59,6 +59,13 @@ public class    TaskController
         return taskServiceImpl.changeDate(taskId, duedate);
     }
 
+    @PutMapping("/member")
+    public String addMember(@RequestBody TaskStatusUpdateDTO taskStatusUpdateDTO) {
+        int taskId = taskStatusUpdateDTO.getTaskId();
+        String email = taskStatusUpdateDTO.getEmail();
+        return taskServiceImpl.assignMemberToTask(taskId, email);
+    }
+
     public static class TaskStatusUpdateDTO {
         private int taskId;
 
@@ -66,6 +73,8 @@ public class    TaskController
 
         @JsonFormat(shape=JsonFormat.Shape.STRING, pattern="yyyy-MM-dd")
         private Date duedate;
+
+        private String email;
 
         public int getTaskId() {
             return taskId;
@@ -89,6 +98,14 @@ public class    TaskController
 
         public void setDuedate(Date duedate) {
             this.duedate = duedate;
+        }
+
+        public String getEmail() {
+            return email;
+        }
+
+        public void setEmail(String email) {
+            this.email = email;
         }
     }
 }
