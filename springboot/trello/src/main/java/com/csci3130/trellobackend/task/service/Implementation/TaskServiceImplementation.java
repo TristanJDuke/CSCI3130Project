@@ -68,8 +68,7 @@ public class TaskServiceImplementation implements TaskService {
         }
     }
 
-    @Override
-    public String changeDate(int taskId, Date duedate) {
+    public String changeDate(int taskid, Date date) {
         return null;
     }
 }

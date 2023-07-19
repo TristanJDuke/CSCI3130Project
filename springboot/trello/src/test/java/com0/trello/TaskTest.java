@@ -13,6 +13,8 @@ import org.mockito.MockitoAnnotations;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.Mockito.*;
 
+import java.util.Date;
+
 public class TaskTest {
     @Mock
     private TaskRepository taskRepository;
@@ -50,5 +52,27 @@ public class TaskTest {
         String result = taskServiceImplementation.changeStatus(taskId, newStatus);
 
         assertEquals("Error! Null task object", result);
+    }
+
+    @Test
+    public void testChangeDate_Success() {
+        // Arrange
+        int taskId = 1;
+        Date newDate = new Date();
+
+        TaskModel taskModel = new TaskModel();
+        taskModel.setTask_ID(taskId);
+        taskModel.setDue_Date(new Date()); // Assuming some initial date
+
+        when(taskRepository.findBytaskid(taskId)).thenReturn(taskModel);
+
+        // Act
+        String result = taskServiceImplementation.changeDate(taskId, newDate);
+
+        // Assert
+        assertEquals("Successfully change date.", result);
+        assertEquals(newDate, taskModel.getDue_Date());
+        verify(taskRepository, times(1)).findBytaskid(taskId);
+        verify(taskRepository, times(1)).save(taskModel);
     }
 }
