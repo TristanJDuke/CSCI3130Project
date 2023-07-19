@@ -58,10 +58,14 @@ public class TaskServiceImplementation implements TaskService {
     }
 
     public String changeStatus(int taskid, String status) {
-        TaskModel task = taskRepository.findBytaskid(taskid);
-        task.setStatus(status);
-        taskRepository.save(task);
-        return "Successfully change status.";
+        try{
+            TaskModel task = taskRepository.findBytaskid(taskid);
+            task.setStatus(status);
+            taskRepository.save(task);
+            return "Successfully change status.";
+        }catch(NullPointerException e) {
+            return "Error! Null task object";
+        }
     }
 
     @Override
