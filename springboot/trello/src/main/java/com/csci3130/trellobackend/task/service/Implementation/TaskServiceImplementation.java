@@ -58,7 +58,10 @@ public class TaskServiceImplementation implements TaskService {
     }
 
     public String changeStatus(int taskid, String status) {
-        return null;
+        TaskModel task = taskRepository.findBytaskid(taskid);
+        task.setStatus(status);
+        taskRepository.save(task);
+        return "Successfully change status.";
     }
 
     @Override
