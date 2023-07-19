@@ -12,7 +12,7 @@ public class TaskModel {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "Task_ID")
-    private Long taskID;
+    private int taskID;
 
     @Column(name = "Name")
     private String Name;
@@ -41,7 +41,7 @@ public class TaskModel {
 
     //Construction
 
-    public TaskModel(Long task_ID, String name, String description, Date createDate, Date dueDate, String status, String reporter, String label, List<UserModel> users) {
+    public TaskModel(int task_ID, String name, String description, Date createDate, Date dueDate, String status, String reporter, String label, List<UserModel> users) {
         this.taskID = task_ID;
         this.Name = name;
         this.description = description;
@@ -56,11 +56,11 @@ public class TaskModel {
     }
 
 
-    public Long getTask_ID() {
+    public int getTask_ID() {
         return taskID;
     }
 
-    public void setTask_ID(Long task_ID) {
+    public void setTask_ID(int task_ID) {
         taskID = task_ID;
     }
 

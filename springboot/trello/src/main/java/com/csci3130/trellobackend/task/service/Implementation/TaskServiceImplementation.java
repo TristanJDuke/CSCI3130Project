@@ -7,6 +7,7 @@ import com.csci3130.trellobackend.user.model.UserModel;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.Date;
 import java.util.List;
 import java.util.Optional;
 
@@ -26,7 +27,7 @@ public class TaskServiceImplementation implements TaskService {
     }
 
     @Override
-    public TaskModel findTaskByID(Long taskId)
+    public TaskModel findTaskByID(int taskId)
     {
         TaskModel taskModel = null;
 
@@ -40,12 +41,12 @@ public class TaskServiceImplementation implements TaskService {
     }
 
     @Override
-    public List<UserModel> getUsersOfTask(Long taskId) {
+    public List<UserModel> getUsersOfTask(int taskId) {
         return null;
     }
 
     @Override
-    public void deleteTask(Long taskId)
+    public void deleteTask(int taskId)
     {
         taskRepository.deleteById(taskId);
     }
@@ -54,5 +55,14 @@ public class TaskServiceImplementation implements TaskService {
     public List<TaskModel> getAllTasks()
     {
         return taskRepository.findAll();
+    }
+
+    public String changeStatus(int taskid, String status) {
+        return null;
+    }
+
+    @Override
+    public String changeDate(int taskId, Date duedate) {
+        return null;
     }
 }
