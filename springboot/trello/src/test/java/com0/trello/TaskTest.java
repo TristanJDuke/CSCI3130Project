@@ -75,4 +75,25 @@ public class TaskTest {
         verify(taskRepository, times(1)).findBytaskid(taskId);
         verify(taskRepository, times(1)).save(taskModel);
     }
+
+    @Test
+    public void testChangeDate_InvalidTaskId() {
+        // Arrange
+        int taskId = -2;  //Invalid id
+        Date newDate = new Date();
+
+        TaskModel taskModel = new TaskModel();
+        taskModel.setTask_ID(taskId);
+        taskModel.setDue_Date(new Date()); // Assuming some initial date
+
+        when(taskRepository.findBytaskid(taskId)).thenReturn(null);
+
+        // Act
+        String result = taskServiceImplementation.changeDate(taskId, newDate);
+
+        // Assert
+        assertEquals("Error! Null task object", result);
+        verify(taskRepository, times(1)).findBytaskid(taskId);
+        verifyNoMoreInteractions(taskRepository);
+    }
 }
