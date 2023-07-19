@@ -101,4 +101,30 @@ public class TaskTest {
         verify(taskRepository, times(1)).findBytaskid(taskId);
         verifyNoMoreInteractions(taskRepository);
     }
+
+    @Test
+    public void testAssignMemberToTask_Success() {
+        // Arrange
+        int taskId = 1;
+        String email = "en750279@dal.ca";
+
+        TaskModel taskModel = new TaskModel();
+        taskModel.setTask_ID(taskId);
+
+        UserModel member = new UserModel();
+        member.setUserID(123L);
+
+        when(taskRepository.findBytaskid(taskId)).thenReturn(taskModel);
+        when(userRepository.findByEmail(email)).thenReturn(member);
+
+        // Act
+        String result = taskServiceImplementation.assignMemberToTask(taskId, email);
+
+        // Assert
+        assertEquals("Successfully adding member to task.", result);
+        assertEquals(member.getUserID(), taskModel.getAssignedMemberId());
+        verify(taskRepository, times(1)).findBytaskid(taskId);
+        verify(userRepository, times(1)).findByEmail(email);
+        verify(taskRepository, times(1)).save(taskModel);
+    }
 }
