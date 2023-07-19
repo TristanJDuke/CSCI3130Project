@@ -69,6 +69,9 @@ public class TaskServiceImplementation implements TaskService {
     }
 
     public String changeDate(int taskid, Date date) {
-        return null;
+        TaskModel task = taskRepository.findBytaskid(taskid);
+        task.setDue_Date(date);
+        taskRepository.save(task);
+        return "Successfully change date.";
     }
 }
