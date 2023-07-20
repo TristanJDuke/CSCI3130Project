@@ -33,9 +33,9 @@ import java.util.List;
 
     //all args constructor
     public ProjectModel(int project_ID, String projectName, String projectDescription) {
-        this. projectid = project_ID;
-        this. projectName = projectName;
-        this. projectDescription = projectDescription;
+        this.projectid = project_ID;
+        this.projectName = projectName;
+        this.projectDescription = projectDescription;
     }
 
     //no arg constructor
