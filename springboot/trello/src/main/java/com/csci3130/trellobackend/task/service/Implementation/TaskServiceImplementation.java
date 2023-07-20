@@ -36,7 +36,7 @@ public class TaskServiceImplementation implements TaskService {
     {
         TaskModel taskModel = null;
 
-        Optional<TaskModel> optionalTaskModel=  taskRepository.findById(taskId);
+        Optional<TaskModel> optionalTaskModel= Optional.ofNullable(taskRepository.findBytaskid(taskId));
         if(optionalTaskModel.isPresent())
         {
             taskModel=optionalTaskModel.get();
@@ -86,6 +86,21 @@ public class TaskServiceImplementation implements TaskService {
 
     @Override
     public String assignMemberToTask(int taskId, String email) {
-        return null;
+        TaskModel task = findTaskByID(taskId);
+
+        if (task != null) {
+            UserModel member = userRepository.findByEmail(email);
+            Long memberId = member.getUserID();
+
+            if (member != null) {
+                task.setAssignedMemberId(memberId);
+                taskRepository.save(task);
+                return "Successfully adding member to task.";
+            } else{
+                return "Fail to adding member. User is not exist!";
+            }
+        }else{
+            return "Fail to adding member. Task is not exist!";
+        }
     }
 }
