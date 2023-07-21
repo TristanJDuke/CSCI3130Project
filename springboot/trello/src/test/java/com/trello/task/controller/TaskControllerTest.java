@@ -93,7 +93,6 @@ public class TaskControllerTest {
         taskController.deleteTask((long) genericID);
 
         assertEquals(0,taskService.getAllTasks().size());
-
     }
 
 }
