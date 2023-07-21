@@ -1,4 +1,4 @@
-package com0.trello;
+package com.csci3130.trellobackend;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;

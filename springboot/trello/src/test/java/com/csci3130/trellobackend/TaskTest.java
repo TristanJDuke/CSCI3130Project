@@ -1,4 +1,4 @@
-package com0.trello;
+package com.csci3130.trellobackend;
 
 import com.csci3130.trellobackend.task.model.TaskModel;
 import com.csci3130.trellobackend.task.repostiry.TaskRepository;
