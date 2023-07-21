@@ -38,6 +38,12 @@ public class ProjectServiceImplementation implements ProjectService {
         return id;
     }
 
+    @Autowired
+    public ProjectServiceImplementation(ProjectRepository projectRepository, UserRepository userRepository) {
+        this.projectRepository = projectRepository;
+        this.userRepository = userRepository;
+    }
+
     @Override
     public String createProject(ProjectModel projectModel){
         int newId;

@@ -5,7 +5,7 @@ import java.util.*;
 
 public interface ProjectService {
 
-    String createProject(ProjectModel projectModel) throws Exception;
+    String createProject(ProjectModel projectModel);
 
     String deleteProject(int projectid);
 

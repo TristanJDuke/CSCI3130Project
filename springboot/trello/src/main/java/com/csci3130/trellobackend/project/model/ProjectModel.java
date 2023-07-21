@@ -4,6 +4,7 @@ import com.csci3130.trellobackend.board.model.BoardModel;
 import com.csci3130.trellobackend.user.model.UserModel;
 
 import javax.persistence.*;
+import java.util.ArrayList;
 import java.util.List;
 
 @Entity
@@ -36,10 +37,14 @@ import java.util.List;
         this. projectid = project_ID;
         this. projectName = projectName;
         this. projectDescription = projectDescription;
+        this.Users = new ArrayList<>();
+        this.Boards = new ArrayList<>();
     }
 
     //no arg constructor
     public ProjectModel() {
+        this.Users = new ArrayList<>();
+        this.Boards = new ArrayList<>();
     }
 
 
