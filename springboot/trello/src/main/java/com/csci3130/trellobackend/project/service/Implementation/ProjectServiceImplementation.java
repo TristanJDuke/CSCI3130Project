@@ -64,12 +64,6 @@ public class ProjectServiceImplementation implements ProjectService {
         return "Project data successfully created";
     }
 
-
-//    public String deleteproject(String projectName){
-//        projectRepository.deleteByProjectName(projectName);
-//        return "Project data successfully deleted";
-//    }
-
     public String deleteProject(int projectid){
         createID.remove(Integer.valueOf(projectid));
         deletedIds.add(projectid);

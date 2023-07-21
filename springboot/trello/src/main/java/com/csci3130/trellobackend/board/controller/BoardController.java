@@ -26,7 +26,6 @@ public class BoardController {
         return boardService.deleteBoard(boardID);
     }
 
-    //Delete
     //Update
     //GetName and description
 }
