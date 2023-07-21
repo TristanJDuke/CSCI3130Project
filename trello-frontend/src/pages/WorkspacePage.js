@@ -54,7 +54,7 @@ const WorkspacePage = () => {
 
 
 
-    const handleCreateTask = (boardIndex) => {
+    const handleCreateTask = async(boardIndex) => {
         if (newTaskTitles[boardIndex]?.trim() !== '') {
             const currentDate = new Date();
         
@@ -92,7 +92,37 @@ const WorkspacePage = () => {
             setBoards(updatedBoards);
 
             setNewTaskTitles((prevTitles) => ({ ...prevTitles, [boardIndex]: '' }));
-        }
+
+            console.log(newTaskDueDates[boardIndex]);
+
+            try {
+                const createdateString = currentDate.toLocaleDateString('en-CA');
+    
+                const response = await fetch('http://localhost:9001/task/save',{
+                  method: 'POST',
+                  body: JSON.stringify({
+                    "name": newTaskTitles[boardIndex],
+                    "CreateDate" : createdateString,
+                    "DueDate" : newTaskDueDates[boardIndex],
+                    "status" : "Todo"
+                  }),
+                  headers: {
+                       'Content-Type': 'application/json'
+                  }
+                  
+                });
+          
+                
+                if (response.ok) {    
+                    console.log('Task save successfully.');
+                  } else {
+                    console.error('Failed to save task.');
+                  }
+                } catch (error) {
+                  console.error('Failed to save task:', error);
+                } 
+        } 
+
     };
 
       
@@ -184,6 +214,8 @@ const WorkspacePage = () => {
         if (filterOption === 'dueToday') {
           filteredTasksByDueDate = filteredTasks.filter((task) => {
             const dueDate = new Date(task.duedate);
+            const dateString = dueDate.toLocaleDateString('en-CA');
+            console.log(dateString);
             return isSameDate(dueDate, currentDate);
           });
         } else if (filterOption === 'dueThisWeek') {
