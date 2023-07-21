@@ -1,7 +1,7 @@
 import React from 'react';
 import { Paper, Typography, Grid, TextField, Button, MenuItem } from '@mui/material';
 
-const FilteredTasks = ({ filteredBoards, handleGoBack, handleDeleteTask, handleTaskStatusChange }) => {
+const FilteredTasks = ({ searchKeyword, setSearchKeyword, handleSearch, filterOption, handleFilterChange, filteredBoards, handleGoBack, handleDeleteTask, handleTaskStatusChange }) => {
     return (
         <>
             <Button variant="contained" onClick={handleGoBack}>
@@ -10,6 +10,43 @@ const FilteredTasks = ({ filteredBoards, handleGoBack, handleDeleteTask, handleT
             <Typography variant="h5" sx={{ mt: 4 }}>
                 Filtered Tasks
             </Typography>
+
+
+
+            <Grid container spacing={2} alignItems="center">
+                <Grid item xs={9}>
+                    <TextField
+                    fullWidth
+                    label="Search Keyword"
+                    value={searchKeyword}
+                    onChange={(e) => setSearchKeyword(e.target.value)}
+                    />
+                </Grid>
+                <Grid item xs={3}>
+                    <Button variant="contained" onClick={handleSearch}>
+                    Search
+                    </Button>
+                </Grid>
+                </Grid>
+
+                <Grid container spacing={2} alignItems="center" sx={{ mt: 2 }}>
+                <Grid item xs={12}>
+                    <TextField
+                    select
+                    fullWidth
+                    label="Filter Tasks"
+                    value={filterOption}
+                    onChange={handleFilterChange}
+                    >
+                    <MenuItem value="all">All</MenuItem>
+                    <MenuItem value="dueToday">Due Today</MenuItem>
+                    <MenuItem value="dueThisWeek">Due in this Week</MenuItem>
+                    <MenuItem value="overdue">Overdue</MenuItem>
+                    </TextField>
+                </Grid>
+                </Grid>
+
+
 
             <Grid container spacing={2} sx={{ mt: 2 }}>
                 {filteredBoards.map((board, index) => (
