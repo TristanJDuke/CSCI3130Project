@@ -1,7 +1,7 @@
 package com.csci3130.trellobackend.task.service.Implementation;
 
 import com.csci3130.trellobackend.task.model.TaskModel;
-import com.csci3130.trellobackend.task.repostiry.TaskRepository;
+import com.csci3130.trellobackend.task.repository.TaskRepository;
 import com.csci3130.trellobackend.task.service.TaskService;
 import com.csci3130.trellobackend.user.model.UserModel;
 import org.springframework.beans.factory.annotation.Autowired;
