@@ -1,4 +1,4 @@
-package com.csci3130.trellobackend.task.repostiry;
+package com.csci3130.trellobackend.task.repository;
 
 import com.csci3130.trellobackend.task.model.TaskModel;
 import org.springframework.data.jpa.repository.JpaRepository;

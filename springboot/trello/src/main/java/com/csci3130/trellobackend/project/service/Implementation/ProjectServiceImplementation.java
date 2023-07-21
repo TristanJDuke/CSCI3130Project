@@ -38,6 +38,12 @@ public class ProjectServiceImplementation implements ProjectService {
         return id;
     }
 
+    @Autowired
+    public ProjectServiceImplementation(ProjectRepository projectRepository, UserRepository userRepository) {
+        this.projectRepository = projectRepository;
+        this.userRepository = userRepository;
+    }
+
     @Override
     public String createProject(ProjectModel projectModel){
         int newId;
@@ -57,12 +63,6 @@ public class ProjectServiceImplementation implements ProjectService {
         projectRepository.save(projectModel);
         return "Project data successfully created";
     }
-
-
-//    public String deleteproject(String projectName){
-//        projectRepository.deleteByProjectName(projectName);
-//        return "Project data successfully deleted";
-//    }
 
     public String deleteProject(int projectid){
         createID.remove(Integer.valueOf(projectid));
