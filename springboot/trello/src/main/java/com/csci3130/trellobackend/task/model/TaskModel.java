@@ -117,6 +117,6 @@ public class TaskModel {
     }
 
     public void setLabel(String label) {
-        label = label;
+        this.label = label;
     }
 }
