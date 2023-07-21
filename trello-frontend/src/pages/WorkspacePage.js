@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { Container, Typography, Button, TextField, Grid, Paper, MenuItem } from '@mui/material';
 import { AppBar, Toolbar, IconButton } from '@mui/material';
-import { ArrowBack } from '@mui/icons-material';
+import { ArrowBack, CoPresent, ContentCopy } from '@mui/icons-material';
 import FilteredTasks from './FilteredTasks';
 
 const WorkspacePage = () => {
@@ -16,14 +16,24 @@ const WorkspacePage = () => {
     const [searchResults, setSearchResults] = useState([]);
     const [filteredBoards, setFilteredBoards] = useState([]);
     const [showBoardsPage, setShowBoardsPage] = useState(true);
+    const [newTaskDueDates, setNewTaskDueDates] = useState({});
+    const [taskIdCounter, setTaskIdCounter] = useState(0);
+    const [filterOption, setFilterOption] = useState('all');
 
+    const handleFilterChange = (event) => {
+        setFilterOption(event.target.value);
+      };
 
-
+    const generateUniqueId = () => {
+        setTaskIdCounter((prevCounter) => prevCounter + 1);
+        return taskIdCounter + 1;
+    };
 
 
     const handleBoardTitleChange = (event) => {
         setNewBoardTitle(event.target.value);
-    };
+    };    
+
 
     const handleTaskTitleChange = (event, boardIndex) => {
         setNewTaskTitles((prevTitles) => ({ ...prevTitles, [boardIndex]: event.target.value }));
@@ -42,17 +52,85 @@ const WorkspacePage = () => {
         setBoards(updatedBoards);
     };
 
-    const handleCreateTask = (boardIndex) => {
+
+
+    const handleCreateTask = async(boardIndex) => {
         if (newTaskTitles[boardIndex]?.trim() !== '') {
+            const currentDate = new Date();
+        
+            const newTaskDueDate = newTaskDueDates[boardIndex]
+            ? new Date(newTaskDueDates[boardIndex])
+            : currentDate; 
+        
+            if (!newTaskDueDate || isNaN(newTaskDueDate.getTime())) {
+            console.log('Invalid due date format');
+            return;
+            }
+
             const updatedBoards = [...boards];
-            updatedBoards[boardIndex].tasks = [
-                ...updatedBoards[boardIndex].tasks,
-                { title: newTaskTitles[boardIndex], status: 'todo'},
-            ];
+
+            const newTask = {
+            id: generateUniqueId(),
+            title: newTaskTitles[boardIndex],
+            status: 'todo',
+            duedate: newTaskDueDates[boardIndex] || "", 
+            };
+            updatedBoards[boardIndex].tasks = [...updatedBoards[boardIndex].tasks, newTask];
+
+            setNewTaskDueDates((prevDueDates) => ({
+            ...prevDueDates,
+            [boardIndex]: newTaskDueDates[boardIndex] || "", 
+            }));
+
+            if (!newTaskDueDates[boardIndex]) {
+            setNewTaskDueDates((prevDueDates) => ({
+                ...prevDueDates,
+                [boardIndex]: "",
+            }));
+            }
+
             setBoards(updatedBoards);
+
             setNewTaskTitles((prevTitles) => ({ ...prevTitles, [boardIndex]: '' }));
-        }
+
+            console.log(newTaskDueDates[boardIndex]);
+
+            try {
+                const createdateString = currentDate.toLocaleDateString('en-CA');
+    
+                const response = await fetch('http://localhost:9001/task/save',{
+                  method: 'POST',
+                  body: JSON.stringify({
+                    "name": newTaskTitles[boardIndex],
+                    "CreateDate" : createdateString,
+                    "DueDate" : newTaskDueDates[boardIndex],
+                    "status" : "Todo"
+                  }),
+                  headers: {
+                       'Content-Type': 'application/json'
+                  }
+                  
+                });
+          
+                
+                if (response.ok) {    
+                    console.log('Task save successfully.');
+                  } else {
+                    console.error('Failed to save task.');
+                  }
+                } catch (error) {
+                  console.error('Failed to save task:', error);
+                } 
+        } 
+
     };
+
+      
+      
+    
+
+
+
     
     const handleDeleteTask = (boardIndex, taskIndex) => {
         const updatedBoards = [...boards];
@@ -61,31 +139,146 @@ const WorkspacePage = () => {
     };
       
       
-    const handleTaskStatusChange = (event, boardIndex, taskIndex) => {
+
+    const handleTaskDueDateChange = (event, boardIndex, taskIndex) => {
+        const updatedBoards = [...boards];
+        const { value } = event.target;
+        setNewTaskDueDates((prevDueDates) => ({
+          ...prevDueDates,
+          [boardIndex]: value,
+          [boardIndex + 1]: event.target.value,
+        }));
+        
+        updatedBoards[boardIndex].tasks[taskIndex].duedate = newTaskDueDates[taskIndex];
+        setBoards(updatedBoards);
+        console.log(updatedBoards[boardIndex].tasks[taskIndex].duedate);
+      };  
+
+
+
+    const handleTaskStatusChange = async(event, boardIndex, taskIndex) => {
         const updatedBoards = [...boards];
         updatedBoards[boardIndex].tasks[taskIndex].status = event.target.value;
         setBoards(updatedBoards);
+
+        const taskId = boards[boardIndex].tasks[taskIndex].id;
+        const selectedStatus = event.target.value;
+
+        try {
+            const response = await fetch('http://localhost:9001/task/status',{
+              method: 'PUT',
+              body: JSON.stringify({
+                "taskId" : taskId,
+                "status" : selectedStatus
+              }),
+              headers: {
+                   'Content-Type': 'application/json'
+              }
+              
+            });
+      
+            
+            if (response.ok) {    
+                console.log('Task status change successfully.');
+              } else {
+                console.error('Failed to change status.');
+              }
+            } catch (error) {
+              console.error('Failed to change status:', error);
+            }     
     };
       
-    const handleSearch = () => {
+
+    ////////////////////////////////////////////////////////////////////////////////////////////////
+
+    const getCurrentDate = () => {
+        const today = new Date();
+        const year = today.getFullYear();
+        const month = String(today.getMonth() + 1).padStart(2, '0');
+        const day = String(today.getDate()).padStart(2, '0');
+        return `${year}-${month}-${day}`;
+      };
+
+
+      const handleSearch = () => {
         const filteredTasks = boards.flatMap((board) =>
           board.tasks.filter((task) =>
             task.title.toLowerCase().includes(searchKeyword.toLowerCase())
           )
         );
       
+        const currentDate = new Date()
+
+      
+        let filteredTasksByDueDate = [];
+        if (filterOption === 'dueToday') {
+          filteredTasksByDueDate = filteredTasks.filter((task) => {
+            const dueDate = new Date(task.duedate);
+            const dateString = dueDate.toLocaleDateString('en-CA');
+            console.log(dateString);
+            return isSameDate(dueDate, currentDate);
+          });
+        } else if (filterOption === 'dueThisWeek') {
+          const nextWeek = new Date();
+          nextWeek.setDate(currentDate.getDate() + 8);
+      
+          filteredTasksByDueDate = filteredTasks.filter((task) => {
+            const dueDate = new Date(task.duedate);
+            return inweek(dueDate, currentDate, nextWeek);
+          });
+        } else if (filterOption === 'overdue') {
+          filteredTasksByDueDate = filteredTasks.filter((task) => {
+            const dueDate = new Date(task.duedate)
+            return overdue(dueDate, currentDate);
+          });
+        } else {
+          filteredTasksByDueDate = filteredTasks;
+        }
+      
+        setSearchResults(filteredTasksByDueDate);
+      
         const filteredBoards = boards.map((board) => ({
           ...board,
           tasks: board.tasks.filter((task) =>
-            task.title.toLowerCase().includes(searchKeyword.toLowerCase())
+            filteredTasksByDueDate.some((filteredTask) => filteredTask.id === task.id)
           ),
         }));
       
-        setSearchResults(filteredTasks);
         setFilteredBoards(filteredBoards);
         setShowBoardsPage(false);
       };
       
+      function isSameDate(date1, date2) {
+        return (
+            date1.getFullYear === date2.getFullYear &&
+            date1.getMonth() === date2.getMonth() &&
+            date1.getDate() + 1  === date2.getDate()
+        );
+      }
+
+      function inweek(date1, date2, date3) {
+        return (
+            date1.getFullYear === date2.getFullYear &&
+            date1.getMonth() === date2.getMonth() &&
+            date1.getDate() >= date2.getDate() && date1.getDate() <= date3.getDate()
+        );
+      }
+
+      function overdue(date1, date2) {
+        return (
+            date1.getFullYear < date2.getFullYear ||
+            date1.getMonth() < date2.getMonth() ||
+            date1.getDate() <= date2.getDate() && date1.getMonth() === date2.getMonth() && date1.getFullYear === date2.getFullYear
+        );
+      }
+      
+      
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+
+
+
+
       const handleGoBack = () => {
         setShowBoardsPage(true);
     };
@@ -167,6 +360,21 @@ const WorkspacePage = () => {
                                         <Paper key={taskIndex} variant="outlined" sx={{ p: 2, mt: 2 }}>
                                             <Typography align="center">{task.title}</Typography>
                                             <Grid container spacing={2} alignItems="center" sx={{ mt: 2 }}>
+
+
+                                            <Grid item xs={12}>
+                                            <div style={{ display: 'flex', alignItems: 'center' }}>
+                                                <label style={{ marginRight: '0.5rem' }}>Due Date:</label>
+                                                <TextField
+                                                fullWidth
+                                                type="date"
+                                                onChange={(event) => handleTaskDueDateChange(event, index, taskIndex)}
+                                                value={newTaskDueDates[taskIndex] || getCurrentDate()}
+                                                />
+                                            </div>
+                                            </Grid>
+
+
                                                 <Grid item xs={12}>
                                                     <TextField
                                                         select
@@ -189,6 +397,8 @@ const WorkspacePage = () => {
                                                         </MenuItem>
                                                     </TextField>
                                                 </Grid>
+
+                                                
                                                 <Grid item xs={12}>
                                                     <Button
                                                         variant="contained"
@@ -235,6 +445,11 @@ const WorkspacePage = () => {
 
 
                 <FilteredTasks
+                    searchKeyword={searchKeyword}
+                    setSearchKeyword={setSearchKeyword}
+                    handleSearch={handleSearch}
+                    filterOption={filterOption}
+                    handleFilterChange={handleFilterChange}
                     filteredBoards={filteredBoards}
                     handleGoBack={handleGoBack}
                     handleDeleteTask={handleDeleteTask}

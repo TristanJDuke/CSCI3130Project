@@ -34,7 +34,7 @@ public class TaskControllerTest {
     @Test
     public void CreateTaskTest(){
         TaskModel taskModel = new TaskModel();
-        taskModel.setTask_ID((long) genericID);
+        taskModel.setTask_ID(genericID);
 
         when(taskService.createTask(any(TaskModel.class))).thenReturn(taskModel);
         TaskModel resultTask = taskController.createTask(taskModel);
@@ -46,11 +46,11 @@ public class TaskControllerTest {
     public void GetAllTasksTest() {
         List<TaskModel> tasks = new ArrayList<>();
         TaskModel task1 = new TaskModel();
-        task1.setTask_ID((long) genericID);
+        task1.setTask_ID(genericID);
         tasks.add(task1);
 
         TaskModel task2 = new TaskModel();
-        task2.setTask_ID((long) genericID+1);
+        task2.setTask_ID(genericID+1);
         tasks.add(task2);
 
         when(taskService.getAllTasks()).thenReturn(tasks);
@@ -73,9 +73,9 @@ public class TaskControllerTest {
         user2.setUserID((long) genericID+1);
         users.add(user2);
 
-        doReturn(users).when(taskService).getUsersOfTask((long) genericID);
+        doReturn(users).when(taskService).getUsersOfTask(genericID);
 
-        List<UserModel> resultUsers = taskController.getUsersOfTask((long) genericID);
+        List<UserModel> resultUsers = taskController.getUsersOfTask(genericID);
 
         assertEquals(users.size(), resultUsers.size());
         assertEquals(user1.getUserID(), resultUsers.get(0).getUserID());
@@ -85,12 +85,12 @@ public class TaskControllerTest {
     @Test
     public void DeleteTaskTest() {
         TaskModel taskModel = new TaskModel();
-        taskModel.setTask_ID((long) genericID);
+        taskModel.setTask_ID(genericID);
         taskController.createTask(taskModel);
 
         assertEquals(1,taskService.getAllTasks().size());
 
-        taskController.deleteTask((long) genericID);
+        taskController.deleteTask(genericID);
 
         assertEquals(0,taskService.getAllTasks().size());
     }

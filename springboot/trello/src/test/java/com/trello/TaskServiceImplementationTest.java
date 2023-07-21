@@ -4,7 +4,7 @@ import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
 import com.csci3130.trellobackend.task.model.TaskModel;
-import com.csci3130.trellobackend.task.repostiry.TaskRepository;
+import com.csci3130.trellobackend.task.repository.TaskRepository;
 import com.csci3130.trellobackend.task.service.Implementation.TaskServiceImplementation;
 import com.csci3130.trellobackend.user.model.UserModel;
 import org.junit.jupiter.api.BeforeEach;
@@ -34,7 +34,7 @@ public class TaskServiceImplementationTest {
     public void testCreateTask() {
         // Arrange
         TaskModel taskModel = new TaskModel();
-        taskModel.setTask_ID(1L);
+        taskModel.setTask_ID(1);
 
         // Mock the behavior of the taskRepository.save() method
         when(taskRepository.save(any(TaskModel.class))).thenReturn(taskModel);
@@ -50,7 +50,7 @@ public class TaskServiceImplementationTest {
     @Test
     public void testFindTaskByID_ValidTaskId() {
         // Arrange
-        Long taskId = 1L;
+        int taskId = 1;
         TaskModel taskModel = new TaskModel();
         taskModel.setTask_ID(taskId);
 
@@ -67,7 +67,7 @@ public class TaskServiceImplementationTest {
     @Test
     public void testFindTaskByID_InvalidTaskId() {
         // Arrange
-        Long taskId = 1L;
+        int taskId = 1;
 
         // Mock the behavior of the taskRepository.findById() method to return an empty Optional
         when(taskRepository.findById(taskId)).thenReturn(Optional.empty());
@@ -79,7 +79,7 @@ public class TaskServiceImplementationTest {
     @Test
     public void testDeleteTask_ValidTaskId() {
         // Arrange
-        Long taskId = 1L;
+        int taskId = 1;
 
         // Act
         taskService.deleteTask(taskId);
