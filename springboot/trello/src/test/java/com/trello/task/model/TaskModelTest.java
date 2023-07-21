@@ -23,7 +23,7 @@ public class TaskModelTest {
     public void GetAndSetTaskTest(){
         TaskModel taskModel = new TaskModel();
 
-        taskModel.setTask_ID((long) genericID);
+        taskModel.setTask_ID(genericID);
         taskModel.setName(name);
         taskModel.setDescription(description);
         taskModel.setCreate_Date(createDate);

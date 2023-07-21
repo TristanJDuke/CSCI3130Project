@@ -52,9 +52,9 @@ public class TaskRespositoryTest {
         taskModel.setReporter(reporter);
         taskModel.setLabel(label);
 
-        when(taskRepository.findBytaskID((long) genericID)).thenReturn(taskModel);
+        when(taskRepository.findBytaskid(genericID)).thenReturn(taskModel);
 
-        TaskModel foundTask = taskService.findTaskByID((long) genericID);
+        TaskModel foundTask = taskService.findTaskByID(genericID);
         assertEquals(foundTask,taskModel);
     }
 
