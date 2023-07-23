@@ -8,6 +8,7 @@ build-job:
     - ugrad #group of runners
   script:
     - cd springboot
+    - cd trello
     - mvn clean package -DskipTests
 
 test-job:
