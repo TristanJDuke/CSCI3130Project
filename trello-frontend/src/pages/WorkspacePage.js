@@ -19,6 +19,8 @@ const WorkspacePage = () => {
     const [newTaskDueDates, setNewTaskDueDates] = useState({});
     const [taskIdCounter, setTaskIdCounter] = useState(0);
     const [filterOption, setFilterOption] = useState('all');
+    const [members, setMembers] = useState([]);
+    const [newMember, setNewMember] = useState('');
 
     const handleFilterChange = (event) => {
         setFilterOption(event.target.value);
@@ -52,7 +54,47 @@ const WorkspacePage = () => {
         setBoards(updatedBoards);
     };
 
+  
 
+      const handleAddNewMember = async (boardIndex, taskIndex) => {
+
+        setMembers([...members, newMember]);
+        if (newMember.trim() !== '') {
+          const updatedBoards = [...boards];
+          const taskId = updatedBoards[boardIndex].tasks[taskIndex].id;
+          updatedBoards[boardIndex].tasks[taskIndex].members.push(newMember);
+          setBoards(updatedBoards);
+          setNewMember('');
+          console.log("taskId:", taskId);
+          console.log("boardId:", boardIndex);
+         
+
+          try {
+            const response = await fetch('http://localhost:9001/task/member',{
+              method: 'PUT',
+              body: JSON.stringify({
+                members: newMember
+              }),
+              headers: {
+                   'Content-Type': 'application/json'
+              }
+              
+            });
+      
+            
+            if (response.ok) {    
+                console.log('User added to task.');
+              } else {
+                console.error('Failed to add user');
+              }
+            } catch (error) {
+              console.error('Failed to change status:', error);
+            }     
+    
+        }
+      };
+
+    
 
     const handleCreateTask = async(boardIndex) => {
         if (newTaskTitles[boardIndex]?.trim() !== '') {
@@ -74,6 +116,7 @@ const WorkspacePage = () => {
             title: newTaskTitles[boardIndex],
             status: 'todo',
             duedate: newTaskDueDates[boardIndex] || "", 
+            members: [],
             };
             updatedBoards[boardIndex].tasks = [...updatedBoards[boardIndex].tasks, newTask];
 
@@ -124,12 +167,6 @@ const WorkspacePage = () => {
         } 
 
     };
-
-      
-      
-    
-
-
 
     
     const handleDeleteTask = (boardIndex, taskIndex) => {
@@ -400,6 +437,24 @@ const WorkspacePage = () => {
 
                                                 
                                                 <Grid item xs={12}>
+
+                                                <TextField
+                                                        fullWidth
+                                                        label="New Member Email"
+                                                        value={newMember}
+                                                        onChange={(e) => setNewMember(e.target.value)}
+                                                    />
+
+                                                </Grid>
+
+                                            <Grid item xs={12}>
+                                             <Grid container spacing={1}>
+                                                <Grid item>
+                                                        <Button variant="contained" onClick={()=>handleAddNewMember(index, taskIndex)} fullWidth>
+                                                            Add Member
+                                                        </Button>
+                                                   </Grid>
+                                                    <Grid item >
                                                     <Button
                                                         variant="contained"
                                                         fullWidth
@@ -407,8 +462,26 @@ const WorkspacePage = () => {
                                                     >
                                                         Delete Task
                                                     </Button>
+                                                    </Grid>
+                                                  </Grid>
+
+                                                  <Typography variant="h5" sx={{ mt: 4 }}>
+                                                    Workspace Members
+                                                    </Typography>
+                                                    <Grid container spacing={2} sx={{ mt: 2 }}>
+                                                    {members.map((newMember, index) => (
+                                                        <Grid item key={index} xs={12}>
+                                                        <Typography variant="body2">
+                                                            {newMember}
+                                                        </Typography>
+                                                        </Grid>
+                                                    ))}
+                                                    </Grid>
+
+                                                  
                                                 </Grid>
-                                            </Grid>
+
+                                             </Grid>
                                         </Paper>
                                     ))}
 
@@ -427,11 +500,14 @@ const WorkspacePage = () => {
                                                     <Button variant="contained" onClick={() => handleCreateTask(index)}>
                                                         Add Task
                                                     </Button>
+
+                                                   
                                                 </Grid>
                                                 <Grid item>
                                                     <Button variant="contained" onClick={() => handleDeleteBoard(index)}>
                                                         Delete Board
                                                     </Button>
+                                                    
                                                 </Grid>
                                             </Grid>
                                         </Grid>
