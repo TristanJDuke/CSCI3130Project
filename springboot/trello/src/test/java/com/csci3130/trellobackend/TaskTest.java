@@ -151,4 +151,28 @@ public class TaskTest {
         // Assert
         assertEquals("Fail to adding member. User is not exist!", result);
     }
+
+    @Test
+    public void testAssignMemberToTask_Fail2() {
+        // Arrange
+        int taskId = 1;
+        int taskId2 = 2;
+        String email = "en750279@dal.ca";
+
+        TaskModel taskModel = new TaskModel();
+        taskModel.setTask_ID(taskId);
+
+        UserModel member = new UserModel();
+        member.setUserID(123L);
+        member.setEmail(email);
+
+        when(taskRepository.findBytaskid(taskId)).thenReturn(taskModel);
+        when(userRepository.findByEmail(email)).thenReturn(member);
+
+        // Act
+        String result = taskServiceImplementation.assignMemberToTask(taskId2, email);
+
+        // Assert
+        assertEquals("Fail to adding member. task is not exist!", result);
+    }
 }
