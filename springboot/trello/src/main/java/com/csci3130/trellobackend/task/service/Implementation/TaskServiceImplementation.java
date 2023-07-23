@@ -86,25 +86,29 @@ public class TaskServiceImplementation implements TaskService {
 
     @Override
     public String assignMemberToTask(int taskId, String email) {
-        TaskModel task = findTaskByID(taskId);
+        try{
+            TaskModel task = findTaskByID(taskId);
 
-        if (task != null) {
-            try{
-                UserModel member = userRepository.findByEmail(email);
-                Long memberId = member.getUserID();
+            if (task != null) {
+                try{
+                    UserModel member = userRepository.findByEmail(email);
+                    Long memberId = member.getUserID();
 
-                if (member != null) {
-                    task.setAssignedMemberId(memberId);
-                    taskRepository.save(task);
-                    return "Successfully adding member to task.";
-                } else{
+                    if (member != null) {
+                        task.setAssignedMemberId(memberId);
+                        taskRepository.save(task);
+                        return "Successfully adding member to task.";
+                    } else{
+                        return "Fail to adding member. User is not exist!";
+                    }
+                }catch (NullPointerException e){
                     return "Fail to adding member. User is not exist!";
                 }
-            }catch (NullPointerException e){
-                return "Fail to adding member. User is not exist!";
+            }else{
+                return "Fail to adding member. Task is not exist!";
             }
-        }else{
-            return "Fail to adding member. Task is not exist!";
+        }catch(NullPointerException e){
+            return "Fail to adding member. task is not exist!";
         }
-    }
+        }
 }

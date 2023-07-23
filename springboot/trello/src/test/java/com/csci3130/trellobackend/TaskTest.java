@@ -156,7 +156,7 @@ public class TaskTest {
     public void testAssignMemberToTask_Fail2() {
         // Arrange
         int taskId = 1;
-        int taskId2 = 2;
+        int taskId2 = -1;
         String email = "en750279@dal.ca";
 
         TaskModel taskModel = new TaskModel();
@@ -173,6 +173,6 @@ public class TaskTest {
         String result = taskServiceImplementation.assignMemberToTask(taskId2, email);
 
         // Assert
-        assertEquals("Fail to adding member. task is not exist!", result);
+        assertEquals("Fail to adding member. Task is not exist!", result);
     }
 }
