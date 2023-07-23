@@ -1,0 +1,17 @@
+image: maven:latest
+
+stages:
+  - build
+  - test
+
+build:
+  stage: build
+  script:
+    - cd mealstop-app
+    - mvn clean compile
+
+test:
+  stage: test
+  script:
+    - cd mealstop-app
+    - mvn clean test
