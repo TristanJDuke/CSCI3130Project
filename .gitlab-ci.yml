@@ -4,8 +4,6 @@ stages: # List of stages for jobs, and their order of execution
 
 build-job:
   stage: build
-  tags:
-    - ugrad #group of runners
   script:
     - cd springboot
     - cd trello
