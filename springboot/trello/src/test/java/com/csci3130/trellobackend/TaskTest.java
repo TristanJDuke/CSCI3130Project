@@ -127,4 +127,32 @@ public class TaskTest {
         verify(userRepository, times(1)).findByEmail(email);
         verify(taskRepository, times(1)).save(taskModel);
     }
+
+    @Test
+    public void testAssignMemberToTask_Fail() {
+        // Arrange
+        int taskId = 1;
+        String email = "en750279@dal.ca";
+        String bademail = "111@gmail.com";
+
+        TaskModel taskModel = new TaskModel();
+        taskModel.setTask_ID(taskId);
+
+        UserModel member = new UserModel();
+        member.setUserID(123L);
+        member.setEmail(email);
+
+        when(taskRepository.findBytaskid(taskId)).thenReturn(taskModel);
+        when(userRepository.findByEmail(email)).thenReturn(member);
+
+        // Act
+        String result = taskServiceImplementation.assignMemberToTask(taskId, bademail);
+
+        // Assert
+        assertEquals("Fail to adding member. User is not exist!", result);
+        assertEquals(member.getUserID(), taskModel.getAssignedMemberId());
+        verify(taskRepository, times(1)).findBytaskid(taskId);
+        verify(userRepository, times(1)).findByEmail(email);
+        verify(taskRepository, times(1)).save(taskModel);
+    }
 }
