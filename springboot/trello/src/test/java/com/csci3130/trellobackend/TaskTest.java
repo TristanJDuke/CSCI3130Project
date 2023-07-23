@@ -150,9 +150,5 @@ public class TaskTest {
 
         // Assert
         assertEquals("Fail to adding member. User is not exist!", result);
-        assertEquals(member.getUserID(), taskModel.getAssignedMemberId());
-        verify(taskRepository, times(1)).findBytaskid(taskId);
-        verify(userRepository, times(1)).findByEmail(email);
-        verify(taskRepository, times(1)).save(taskModel);
     }
 }

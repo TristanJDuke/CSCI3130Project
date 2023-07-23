@@ -89,14 +89,18 @@ public class TaskServiceImplementation implements TaskService {
         TaskModel task = findTaskByID(taskId);
 
         if (task != null) {
-            UserModel member = userRepository.findByEmail(email);
-            Long memberId = member.getUserID();
+            try{
+                UserModel member = userRepository.findByEmail(email);
+                Long memberId = member.getUserID();
 
-            if (member != null) {
-                task.setAssignedMemberId(memberId);
-                taskRepository.save(task);
-                return "Successfully adding member to task.";
-            } else{
+                if (member != null) {
+                    task.setAssignedMemberId(memberId);
+                    taskRepository.save(task);
+                    return "Successfully adding member to task.";
+                } else{
+                    return "Fail to adding member. User is not exist!";
+                }
+            }catch (NullPointerException e){
                 return "Fail to adding member. User is not exist!";
             }
         }else{
