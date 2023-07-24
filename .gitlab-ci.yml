@@ -17,6 +17,9 @@ stages:          # List of stages for jobs, and their order of execution
   - build
   - test
 
+tags:
+    - ugrad #group of runners
+
 build-job:       # This job runs in the build stage, which runs first.
   stage: build
   script:
