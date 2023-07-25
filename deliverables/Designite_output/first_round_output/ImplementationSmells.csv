@@ -1,0 +1,12 @@
+Project Name,Package Name,Type Name,Method Name,Implementation Smell,Cause of the Smell,Method start line no
+trello,com.csci3130.trellobackend,TaskTest,testChangeDate_InvalidTaskId,Magic Number,The method contains a magic number: 2,84
+trello,com.csci3130.trellobackend,TaskTest,testAssignMemberToTask_Success,Magic Number,The method contains a magic number: 123L,105
+trello,com.trello,BoardServiceImplementationTest,testDeleteBoard,Magic Number,The method contains a magic number: 123,37
+trello,com.trello,TaskServiceImplementationTest,testGetAllTasks,Magic Number,The method contains a magic number: 2,91
+trello,com.trello,ProjectServiceImplementationTest,testGetUserWorkspaces_ValidUserId,Magic Number,The method contains a magic number: 2,62
+trello,com.trello,ProjectServiceImplementationTest,testGetUserWorkspaces_ValidUserId,Magic Number,The method contains a magic number: 2,62
+trello,com.trello,UserServiceImplementationTest,testGetAllUsers,Magic Number,The method contains a magic number: 2,45
+trello,com.trello.board.controller,BoardControllerTest,DeleteBoardTest,Magic Number,The method contains a magic number: 123,49
+trello,com.trello.board.controller,BoardControllerTest,DeleteBoardTest,Magic Number,The method contains a magic number: 123,49
+trello,com.csci3130.trellobackend.user.model,UserModel,UserModel,Long Parameter List,The method has 6 parameters. ,43
+trello,com.csci3130.trellobackend.task.model,TaskModel,TaskModel,Long Parameter List,The method has 10 parameters. ,50
