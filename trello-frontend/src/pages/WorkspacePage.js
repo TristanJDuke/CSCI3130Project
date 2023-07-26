@@ -4,6 +4,7 @@ import { Container, Typography, Button, TextField, Grid, Paper, MenuItem } from 
 import { AppBar, Toolbar, IconButton } from '@mui/material';
 import { ArrowBack, CoPresent, ContentCopy } from '@mui/icons-material';
 import FilteredTasks from './FilteredTasks';
+import { number } from 'yup';
 
 const WorkspacePage = () => {
     const [workspaces, setWorkspaces] = useState([]);
@@ -19,6 +20,8 @@ const WorkspacePage = () => {
     const [newTaskDueDates, setNewTaskDueDates] = useState({});
     const [taskIdCounter, setTaskIdCounter] = useState(0);
     const [filterOption, setFilterOption] = useState('all');
+    const [members, setMembers] = useState([]);
+    const [newMember, setNewMember] = useState('');
 
     const handleFilterChange = (event) => {
         setFilterOption(event.target.value);
@@ -54,82 +57,115 @@ const WorkspacePage = () => {
 
 
 
-    const handleCreateTask = async(boardIndex) => {
-        if (newTaskTitles[boardIndex]?.trim() !== '') {
-            const currentDate = new Date();
-        
-            const newTaskDueDate = newTaskDueDates[boardIndex]
-            ? new Date(newTaskDueDates[boardIndex])
-            : currentDate; 
-        
-            if (!newTaskDueDate || isNaN(newTaskDueDate.getTime())) {
-            console.log('Invalid due date format');
-            return;
-            }
-
-            const updatedBoards = [...boards];
-
-            const newTask = {
-            id: generateUniqueId(),
-            title: newTaskTitles[boardIndex],
-            status: 'todo',
-            duedate: newTaskDueDates[boardIndex] || "", 
-            };
-            updatedBoards[boardIndex].tasks = [...updatedBoards[boardIndex].tasks, newTask];
-
-            setNewTaskDueDates((prevDueDates) => ({
+  
+    const handleCreateTask = async (boardIndex) => {
+      if (newTaskTitles[boardIndex]?.trim() !== '') {
+        const currentDate = new Date();
+    
+        const newTaskDueDate = newTaskDueDates[boardIndex]
+          ? new Date(newTaskDueDates[boardIndex])
+          : currentDate;
+    
+        if (!newTaskDueDate || isNaN(newTaskDueDate.getTime())) {
+          console.log('Invalid due date format');
+          return;
+        }
+    
+        const updatedBoards = [...boards];
+    
+        const newTask = {
+          id: generateUniqueId(),
+          title: newTaskTitles[boardIndex],
+          status: 'todo',
+          duedate: newTaskDueDates[boardIndex] || "",
+          members: [],
+        };
+    
+        updatedBoards[boardIndex].tasks = [...updatedBoards[boardIndex].tasks, newTask];
+    
+        setNewTaskDueDates((prevDueDates) => ({
+          ...prevDueDates,
+          [boardIndex]: newTaskDueDates[boardIndex] || "",
+        }));
+    
+        if (!newTaskDueDates[boardIndex]) {
+          setNewTaskDueDates((prevDueDates) => ({
             ...prevDueDates,
-            [boardIndex]: newTaskDueDates[boardIndex] || "", 
-            }));
-
-            if (!newTaskDueDates[boardIndex]) {
-            setNewTaskDueDates((prevDueDates) => ({
-                ...prevDueDates,
-                [boardIndex]: "",
-            }));
+            [boardIndex]: "",
+          }));
+        }
+    
+        setBoards(updatedBoards);
+    
+        setNewTaskTitles((prevTitles) => ({ ...prevTitles, [boardIndex]: '' }));
+    
+        console.log(newTaskDueDates[boardIndex]);
+    
+        try {
+          const createdateString = currentDate.toLocaleDateString('en-CA');
+    
+          const response = await fetch('http://localhost:9001/task/save', {
+            method: 'POST',
+            body: JSON.stringify({
+              "name": newTaskTitles[boardIndex],
+              "CreateDate": createdateString,
+              "DueDate": newTaskDueDates[boardIndex],
+              "status": "Todo"
+            }),
+            headers: {
+              'Content-Type': 'application/json'
             }
-
-            setBoards(updatedBoards);
-
-            setNewTaskTitles((prevTitles) => ({ ...prevTitles, [boardIndex]: '' }));
-
-            console.log(newTaskDueDates[boardIndex]);
-
-            try {
-                const createdateString = currentDate.toLocaleDateString('en-CA');
     
-                const response = await fetch('http://localhost:9001/task/save',{
-                  method: 'POST',
-                  body: JSON.stringify({
-                    "name": newTaskTitles[boardIndex],
-                    "CreateDate" : createdateString,
-                    "DueDate" : newTaskDueDates[boardIndex],
-                    "status" : "Todo"
-                  }),
-                  headers: {
-                       'Content-Type': 'application/json'
-                  }
-                  
-                });
-          
-                
-                if (response.ok) {    
-                    console.log('Task save successfully.');
-                  } else {
-                    console.error('Failed to save task.');
-                  }
-                } catch (error) {
-                  console.error('Failed to save task:', error);
-                } 
-        } 
-
+          });
+    
+          if (response.ok) {
+            console.log('Task save successfully.');
+          } else {
+            console.error('Failed to save task.');
+          }
+        } catch (error) {
+          console.error('Failed to save task:', error);
+        }
+      }
     };
-
-      
-      
     
-
-
+    const handleAddNewMember = async (boardIndex, taskIndex) => {
+      if (newMember.trim() !== '') {
+        const updatedBoards = [...boards];
+        const taskId = updatedBoards[boardIndex].tasks[taskIndex].id;
+        updatedBoards[boardIndex].tasks[taskIndex].members.push(newMember);
+        setBoards(updatedBoards);
+        setNewMember('');
+    
+        console.log("taskId:", taskId);
+        console.log("boardId:", boardIndex);
+    
+        try {
+          const response = await fetch('http://localhost:9001/task/member', {
+            method: 'PUT',
+            body: JSON.stringify({
+              "email": newMember,
+              "taskId": taskId
+            }),
+            headers: {
+              'Content-Type': 'application/json'
+            }
+    
+          });
+    
+          if (response.ok) {
+            console.log('User added to task.' + newMember);
+          } else {
+            console.error('Failed to add user');
+          }
+        } catch (error) {
+          console.error('Failed to change status:', error);
+        }
+    
+      }
+    };
+    
+      
 
     
     const handleDeleteTask = (boardIndex, taskIndex) => {
@@ -400,6 +436,24 @@ const WorkspacePage = () => {
 
                                                 
                                                 <Grid item xs={12}>
+
+                                                <TextField
+                                                        fullWidth
+                                                        label="New Member Email"
+                                                        value={newMember}
+                                                        onChange={(e) => setNewMember(e.target.value)}
+                                                    />
+
+                                                </Grid>
+
+                                            <Grid item xs={12}>
+                                             <Grid container spacing={1}>
+                                                <Grid item>
+                                                        <Button variant="contained" onClick={()=>handleAddNewMember(index, taskIndex)} fullWidth>
+                                                            Add Member
+                                                        </Button>
+                                                   </Grid>
+                                                    <Grid item >
                                                     <Button
                                                         variant="contained"
                                                         fullWidth
@@ -407,8 +461,26 @@ const WorkspacePage = () => {
                                                     >
                                                         Delete Task
                                                     </Button>
+                                                    </Grid>
+                                                  </Grid>
+
+                                                  <Typography variant="h5" sx={{ mt: 4 }}>
+                                                    Task Members
+                                                    </Typography>
+                                                    <Grid container spacing={2} sx={{ mt: 2 }}>
+                                                    {task.members.map((newMember, index) => (
+                                                        <Grid item key={index} xs={12}>
+                                                        <Typography variant="body2">
+                                                            {newMember}
+                                                        </Typography>
+                                                        </Grid>
+                                                    ))}
+                                                    </Grid>
+
+                                                  
                                                 </Grid>
-                                            </Grid>
+
+                                             </Grid>
                                         </Paper>
                                     ))}
 
@@ -427,11 +499,14 @@ const WorkspacePage = () => {
                                                     <Button variant="contained" onClick={() => handleCreateTask(index)}>
                                                         Add Task
                                                     </Button>
+
+                                                   
                                                 </Grid>
                                                 <Grid item>
                                                     <Button variant="contained" onClick={() => handleDeleteBoard(index)}>
                                                         Delete Board
                                                     </Button>
+                                                    
                                                 </Grid>
                                             </Grid>
                                         </Grid>
