@@ -19,4 +19,4 @@ test-job:   # This job runs in the test stage.
   script:
     - cd springboot
     - cd trello
-    - mvn clean verify -DskipTests
+    - mvn clean verify
