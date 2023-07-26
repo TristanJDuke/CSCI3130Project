@@ -93,7 +93,7 @@ public class ProjectServiceImplementation implements ProjectService {
     }
 
     public ProjectModel addBoardToWorkspace(int id, String title) {
-        ProjectModel workspace = projectRepository.findByProject_ID(id);
+        ProjectModel workspace = projectRepository.findByprojectid(id);
         BoardModel board = new BoardModel(title);
         board = boardRepo.saveAndFlush(board);
         workspace.addBoard(board);
