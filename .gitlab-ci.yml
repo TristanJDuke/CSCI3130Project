@@ -5,7 +5,8 @@ stages:          # List of stages for jobs, and their order of execution
 
 build-job:       # This job runs in the build stage, which runs first.
   stage: build
-  tags: dalfcs_docker_autoscale
+  tags:
+    - dalfcs_docker_autoscale
   script:
     - cd springboot
     - cd trello
