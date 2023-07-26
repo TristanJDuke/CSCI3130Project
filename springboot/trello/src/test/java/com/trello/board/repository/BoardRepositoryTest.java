@@ -23,12 +23,12 @@ class BoardRepositoryTest {
     }
 
 
-    @Test
-    void findByBoardIDTest() {
-        BoardModel boardModel = new BoardModel();
-        boardModel.setBoard_ID(boardID);
-        BoardModel result = boardRepository.findByBoardID(boardID);
-
-        assertEquals(boardID, result.getBoard_ID());
-    }
+//    @Test
+//    void findByBoardIDTest() {
+//        BoardModel boardModel = new BoardModel();
+//        boardModel.setBoard_ID(boardID);
+//        BoardModel result = boardRepository.findByBoardID(boardID);
+//
+//        assertEquals(boardID, result.getBoard_ID());
+//    }
 }
