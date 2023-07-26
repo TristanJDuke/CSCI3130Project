@@ -1,4 +1,4 @@
-package com.trello;
+package com.trello.user.implementation;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
@@ -32,9 +32,8 @@ public class UserServiceImplementationTest {
     public void testSignUpUser() {
         // Arrange
         UserModel userModel = new UserModel();
-        userModel.setEmail("test@example.com");
+        userModel.setEmail("test@dal.ca");
 
-        // Mock the behavior of the userRepository.save() method
         when(userRepository.save(any(UserModel.class))).thenReturn(userModel);
         assertDoesNotThrow(() -> {
             UserModel result = userService.signUpUser(userModel);
@@ -66,7 +65,7 @@ public class UserServiceImplementationTest {
     @Test
     public void testFindPasswordByEmail_ValidEmail() {
         // Arrange
-        String email = "test@example.com";
+        String email = "test@dal.ca";
         UserModel userModel = new UserModel();
         userModel.setEmail(email);
         userModel.setPassword("password");
@@ -84,7 +83,7 @@ public class UserServiceImplementationTest {
     @Test
     public void testFindPasswordByEmail_InvalidEmail() {
         // Arrange
-        String email = "nonexistent@example.com";
+        String email = "test@dal.ca";
 
         // Mock the behavior of the userRepository.findByEmail() method to return null
         when(userRepository.findByEmail(email)).thenReturn(null);
@@ -99,10 +98,10 @@ public class UserServiceImplementationTest {
     @Test
     public void testFindSafequestionByEmail_ValidEmail() {
         // Arrange
-        String email = "test@example.com";
+        String email = "test@dal.ca";
         UserModel userModel = new UserModel();
         userModel.setEmail(email);
-        userModel.setSafequestion("What is your favorite color?");
+        userModel.setSafequestion("test");
 
         // Mock the behavior of the userRepository.findByEmail() method
         when(userRepository.findByEmail(email)).thenReturn(userModel);
@@ -117,7 +116,7 @@ public class UserServiceImplementationTest {
     @Test
     public void testFindSafequestionByEmail_InvalidEmail() {
         // Arrange
-        String email = "nonexistent@example.com";
+        String email = "test@dal.ca";
 
         // Mock the behavior of the userRepository.findByEmail() method to return null
         when(userRepository.findByEmail(email)).thenReturn(null);
@@ -132,7 +131,7 @@ public class UserServiceImplementationTest {
     @Test
     public void testAuthenticateUser_ValidCredentials() {
         // Arrange
-        String email = "test@example.com";
+        String email = "test@dal.ca";
         String password = "password";
         UserModel user = new UserModel();
         user.setEmail(email);
@@ -151,7 +150,7 @@ public class UserServiceImplementationTest {
     @Test
     public void testAuthenticateUser_InvalidEmail() {
         // Arrange
-        String email = "nonexistent@example.com";
+        String email = "test@dal.ca";
         String password = "password";
 
         // Mock the behavior of the userRepository.findByEmail() method to return null
@@ -167,7 +166,7 @@ public class UserServiceImplementationTest {
     @Test
     public void testAuthenticateUser_InvalidPassword() {
         // Arrange
-        String email = "test@example.com";
+        String email = "test@dal.ca";
         String password = "wrongpassword";
         UserModel user = new UserModel();
         user.setEmail(email);
@@ -185,23 +184,18 @@ public class UserServiceImplementationTest {
 
     @Test
     public void testForgotPassword_ValidAnswer() {
-        // Arrange
-        String email = "test@example.com";
-        String answer = "blue";
+        String email = "test@dal.ca";
+        String answer = "test";
         String newPass = "newpassword";
 
         UserModel user = new UserModel();
         user.setEmail(email);
-        user.setSafequestion("What is your favorite color?");
+        user.setSafequestion("test");
         user.setPassword("oldpassword");
-
-        // Mock the behavior of the userRepository.findByEmail() method
         when(userRepository.findByEmail(email)).thenReturn(user);
 
-        // Act
         boolean result = userService.forgotPassword(email, answer, newPass);
 
-        // Assert
         assertTrue(result);
         assertEquals(newPass, user.getPassword());
     }
@@ -215,7 +209,7 @@ public class UserServiceImplementationTest {
 
         UserModel user = new UserModel();
         user.setEmail(email);
-        user.setSafequestion("What is your favorite color?");
+        user.setSafequestion("test");
         user.setPassword("oldpassword");
 
         // Mock the behavior of the userRepository.findByEmail() method

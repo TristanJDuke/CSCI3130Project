@@ -15,8 +15,9 @@ import org.mockito.MockitoAnnotations;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
 public class ProjectServiceImplementationTest {
@@ -34,6 +35,12 @@ public class ProjectServiceImplementationTest {
     private ProjectServiceImplementation projectService;
 
     @BeforeEach
+    public void setUp() {
+        MockitoAnnotations.openMocks(this);
+    }
+
+
+    @BeforeEach
     public void setup() {
         MockitoAnnotations.initMocks(this);
     }
@@ -42,7 +49,7 @@ public class ProjectServiceImplementationTest {
     public void CreateProjectTest() {
 
         ProjectModel projectModel = new ProjectModel();
-        projectModel.setProject_ID(genericID);
+        projectModel.setProject_ID(1);
 
         when(projectRepository.save(projectModel)).thenReturn(projectModel);
         String result = projectService.createProject(projectModel);
@@ -51,59 +58,27 @@ public class ProjectServiceImplementationTest {
     }
 
     @Test
-    public void DeleteProjectTest() {
+    public void testCreateProject() {
+        ProjectModel projectModel = new ProjectModel();
+        projectModel.setProjectName("Test Project");
+        projectModel.setProjectDescription("Test Description");
 
-        String result = projectService.deleteProject(genericID);
+        when(projectRepository.save(projectModel)).thenReturn(projectModel);
+        String result = projectService.createProject(projectModel);
         assertEquals("Project data successfully created", result);
-
-    }
-
-    @Test
-    public void GetUserWorkspacesTest() {
-        UserModel user = new UserModel();
-        user.setUserID((long) genericID);
-        List<ProjectModel> projects = new ArrayList<>();
-        ProjectModel project = new ProjectModel();
-        project.setProject_ID(genericID);
-        projects.add(project);
-        user.setProjects(projects);
-
-        doReturn(java.util.Optional.of(user)).when(userRepository).findById((long) genericID);
-
-        List<ProjectModel> result = projectService.getUserWorkspaces(genericID);
-
-        assertEquals(projects, result);
-    }
-
-    @Test
-    public void AddUserToWorkspaceTest() {
-        UserModel user = new UserModel();
-        user.setUserID((long) genericID);
-        ProjectModel workspace = new ProjectModel();
-        String email = "test";
-        workspace.setProject_ID(genericID);
-
-        when(projectRepository.getReferenceById(genericID)).thenReturn(workspace);
-        when(userRepository.findByEmail(email)).thenReturn(user);
-        when(projectRepository.save(any(ProjectModel.class))).thenReturn(workspace);
-
-        ProjectModel resultWorkspace = projectService.addUserToWorkspace(genericID, email);
-
-        assertEquals(1, resultWorkspace.getUsers().size());
     }
 
     @Test
     public void AddBoardToWorkspaceTest() {
-        BoardModel board = new BoardModel();
-        board.setBoard_ID(genericID);
-        ProjectModel workspace = new ProjectModel();
-        workspace.setProject_ID(genericID);
-        List<BoardModel> boards = new ArrayList<>();
-        workspace.setBoards(boards);
+        //BoardModel board = new BoardModel();
+        //board.setBoard_ID(1);
+        //ProjectModel workspace = new ProjectModel();
+        ProjectModel workspace = new ProjectModel(1 , "test", "test");
+        //List<BoardModel> boards = new ArrayList<>();
 
-        when(projectRepository.getReferenceById(genericID)).thenReturn(workspace);
-        when(projectRepository.save(any(ProjectModel.class))).thenReturn(workspace);
-        ProjectModel resultWorkspace = projectService.addBoardToWorkspace(genericID, "test");
+        //when(projectRepository.findByProject_ID(genericID)).thenReturn(workspace);
+        //when(projectRepository.save(any(ProjectModel.class))).thenReturn(workspace);
+        ProjectModel resultWorkspace = projectService.addBoardToWorkspace(1, "test");
 
         assertEquals(genericID, resultWorkspace.getBoards().get(0).getBoard_ID());
     }
@@ -133,4 +108,112 @@ public class ProjectServiceImplementationTest {
         assertEquals(1, resultWorkspace.getBoards().size());
         assertEquals(board1, resultWorkspace.getBoards().get(0));
     }
+
+    @Test
+    public void testDeleteProject() {
+        ProjectModel projectModel = new ProjectModel();
+        projectModel.setProject_ID(2);
+
+        String result = projectService.deleteProject(2);
+
+        assertEquals("Project data successfully deleted", result);
+    }
+
+    @Test
+    public void testGetUserWorkspaces_ValidUserId() {
+        // Arrange
+        int userId = 1;
+        UserModel user = new UserModel();
+        user.setUserID((long)userId);
+
+        ProjectModel project1 = new ProjectModel();
+        project1.setProject_ID(1);
+
+        ProjectModel project2 = new ProjectModel();
+        project2.setProject_ID(2);
+
+        List<ProjectModel> userProjects = new ArrayList<>();
+        userProjects.add(project1);
+        userProjects.add(project2);
+
+        user.setProjects(userProjects);
+
+        // Mock the behavior of the userRepository.findById() method
+        when(userRepository.findById((long) userId)).thenReturn(Optional.of(user));
+
+        // Act
+        List<ProjectModel> result = projectService.getUserWorkspaces(userId);
+
+        // Assert
+        assertEquals(2, result.size());
+        assertEquals(project1, result.get(0));
+        assertEquals(project2, result.get(1));
+    }
+
+    @Test
+    public void testGetUserWorkspaces_InvalidUserId() {
+        // Arrange
+        int userId = 1;
+
+        // Mock the behavior of the userRepository.findById() method to return an empty Optional
+        when(userRepository.findById((long) userId)).thenReturn(Optional.empty());
+
+        // Act and Assert
+        assertThrows(IllegalArgumentException.class, () -> {
+            projectService.getUserWorkspaces(userId);
+        });
+    }
+
+    @Test
+    public void testAddUserToWorkspace_ValidData() {
+        // Arrange
+        int projectId = 1;
+        String userEmail = "test@dal.ca";
+
+        ProjectModel projectModel = new ProjectModel();
+        projectModel.setProject_ID(projectId);
+
+        UserModel user = new UserModel();
+        user.setEmail(userEmail);
+
+        when(projectRepository.getReferenceById(projectId)).thenReturn(projectModel);
+        when(userRepository.findByEmail(userEmail)).thenReturn(user);
+        when(projectRepository.save(any(ProjectModel.class))).thenReturn(projectModel);
+
+        ProjectModel updatedProject = projectService.addUserToWorkspace(projectId, userEmail);
+
+        assertTrue(updatedProject.getUsers().contains(user));
+    }
+
+
+    @Test
+    public void testUpdateWorkspace_ValidData() {
+        // Arrange
+        int projectId = 1;
+        String newName = "Updated Project";
+        String newDescription = "Updated Description";
+
+        ProjectModel projectModel = new ProjectModel();
+        projectModel.setProject_ID(projectId);
+        projectModel.setProjectName("Old Project");
+        projectModel.setProjectDescription("Old Description");
+
+        // Mock the behavior of the projectRepository.getReferenceById() and projectRepository.save() methods
+        when(projectRepository.getReferenceById(projectId)).thenReturn(projectModel);
+        when(projectRepository.save(any(ProjectModel.class))).thenReturn(projectModel);
+
+        // Act
+        ProjectModel updatedProject = projectService.updateWorkspace(newName, newDescription, projectId);
+
+        // Assert
+        assertEquals(newName, updatedProject.getProjectName());
+        assertEquals(newDescription, updatedProject.getProjectDescription());
+    }
+
+
+
+
+
+
 }
+

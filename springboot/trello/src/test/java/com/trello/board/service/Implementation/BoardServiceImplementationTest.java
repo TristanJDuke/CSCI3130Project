@@ -10,6 +10,7 @@ import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 
 import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.*;
 
 class BoardServiceImplementationTest {
 
@@ -25,16 +26,19 @@ class BoardServiceImplementationTest {
     }
 
     @Test
-    void createBoardTest() {
+    public void testCreateBoard() {
         BoardModel boardModel = new BoardModel();
         String result = boardService.createBoard(boardModel);
+        verify(boardRepository, times(1)).save(boardModel);
         assertEquals("Board data successfully created", result);
     }
 
     @Test
-    void deleteBoardTest() {
+    public void testDeleteBoard() {
         int boardID = 1;
         String result = boardService.deleteBoard(boardID);
+        verify(boardRepository, times(1)).deleteById(boardID);
         assertEquals("Board data successfully deleted", result);
     }
+
 }
